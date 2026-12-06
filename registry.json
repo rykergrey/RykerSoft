@@ -833,6 +833,32 @@
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/index-assistant.png",
       "releasedAt": "2026-11-20",
       "updatesHistory": "## 1.60.0 · 2026-11-20\n- Calendar events you ask for are added at once, including all-day events, a calendar you name and a location\n- The reply states exactly what was saved: calendar, title, date and time, place\n- Every event card has Open in Calendar and Edit details, which unfolds every field in place\n- Emails and files an answer used are linked so you can open the original\n- Sending an email now needs your tap on Send email; a spoken or typed yes never sends\n- Reconnect Calendar once in Connections to use calendars other than your primary one"
+    },
+    {
+      "packageName": "com.ghostrider.app",
+      "name": "GhostRider",
+      "latestVersionCode": 4,
+      "latestVersionName": "2.2.0",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/ghostrider-v2.2.0/GhostRider.apk",
+      "icon": "android",
+      "changelog": "Added in-app self-updater | Added RykerSoft Pro Access login gating | Full multi-touch Director Cam WebView | Native USB-OTG DJI controller bridge",
+      "screenshots": [],
+      "isGame": false,
+      "apkSha256": "09493d5ef411b0a4250c40cb6087a67c918868257685dd263024b388726bbba4",
+      "id": "ghostrider",
+      "tagline": "GTA V companion phone, live Director Cam cockpit, and shared Los Santos network.",
+      "description": "GhostRider pairs your Android phone with your GTA V Enhanced PC host over Wi-Fi or Tailscale. Use the in-world smartphone for messages, group chats, myblock, SnapLS, and radio, pilot the 60Hz gyro Director Cam with full multi-touch and USB-OTG DJI drone camera support, and update the app right from Settings.",
+      "features": [
+        "Live Director Cam cockpit with 60Hz phone gyro, multi-touch faders, and DJI USB-OTG Drone Cam",
+        "Shared Los Santos network with myblock feed, SnapLS, direct messages, and mixed human/NPC group chats",
+        "Auto-discovery over local Wi-Fi and seamless Tailscale remote failover",
+        "Built-in in-app updater with SHA-256 verification and one-tap Android install",
+        "RykerSoft Pro Access account protection with full in-character privacy"
+      ],
+      "pro": "RykerSoft Pro Access is required to sign in and create a GhostRider operator login after downloading the app.",
+      "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/ghostrider.png",
+      "releasedAt": "2026-12-06",
+      "updatesHistory": "## 2.2.0 · 2026-12-06\n- Added in-app self-updater inside Settings and Server Setup (checks RykerSoft and host PC with SHA-256 verification).\n- Added RykerSoft Pro Access account gating for GhostRider logins.\n- Enabled full multi-touch WebView passthrough for Director Cam simultaneous controls.\n- Added native Android USB-OTG DJI controller bridge for Director Drone Cam.\n"
     }
   ]
 }
