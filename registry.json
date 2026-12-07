@@ -502,21 +502,21 @@
     {
       "packageName": "com.rykersoft.yoink",
       "name": "yoink.",
-      "latestVersionCode": 32,
-      "latestVersionName": "0.1.31",
-      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.31/yoink-0.1.31-windows-x64.exe",
+      "latestVersionCode": 33,
+      "latestVersionName": "0.1.32",
+      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.32/yoink-0.1.32-windows-x64.exe",
       "icon": "desktop",
-      "changelog": "In-app updates via RykerSoft in Settings for Windows, Linux, and Android | Full-quality lossless YouTube downloads by default (no forced H.264 downgrade or re-encoding) | Removed playback proxies so playback always uses the full-quality original | Desktop Browser sign-in (Firefox recommended) for YouTube Premium 1080p Enhanced Bitrate",
+      "changelog": "Unified single Library combining active downloads, saved videos, and local media | Direct Delete button on every video with optional disk-file removal | Multi-select with bulk delete and open multiple selected videos together in a new Studio editor session | Inline search, sort by date/name/size, desktop Grid & Compact List views, quick Rename, and Show in folder",
       "screenshots": [
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/yoink/01-library.jpg",
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/yoink/02-studio.jpg"
       ],
       "isGame": false,
-      "exeSha256": "481ea2b87fa93cb7f0d5e8b31476db9996bc92ff98a22202cb0d7cbef07725f3",
-      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.31/yoink-0.1.31-linux-x86_64.AppImage",
-      "linuxSha256": "f4cd5dbfdc86e0ad29a47ee916d5695b47265c44fda7ca7fa77124af932ace36",
-      "linuxDebUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.31/yoink-0.1.31-linux-amd64.deb",
-      "linuxDebSha256": "4cfa35d83e11197f9a592332b09ad1ae56ae3e30862a40e8f7bdf300a8e6bee2",
+      "exeSha256": "ba92b6f7cc867abdeea62666e0e7830d787119bbc32e8d60e310b0e61ee55ad3",
+      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.32/yoink-0.1.32-linux-x86_64.AppImage",
+      "linuxSha256": "bd5736a3f4d3ef26097344eacb497fe6eb43a851eb23d6e53395aa81c6cbc3d3",
+      "linuxDebUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.32/yoink-0.1.32-linux-amd64.deb",
+      "linuxDebSha256": "5ca877a510414cb5154512f5867c39efbf2288dbf27509012bf79dc83de8b6c7",
       "id": "yoink",
       "tagline": "Download a video, edit it, and keep every version in one library.",
       "description": "yoink. pairs a focused video and audio downloader with a non-destructive editing studio. Grab a video with sensible presets or full control over quality and format, then trim, split, join, swap the audio and export new versions without touching the original. Every download and edit stays together in the video's history.",
@@ -531,17 +531,17 @@
       "pro": "Pro supplies the assistant and transcription without your own API keys. Downloads, editing and exports are free.",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/yoink.png",
       "releasedAt": "2026-12-07",
-      "updatesHistory": "## 0.1.31 · 2026-12-07\n- In-app updates via RykerSoft in Settings for Windows, Linux, and Android with SHA-256 verification\n- Full-quality lossless YouTube downloads by default (1080p Enhanced Bitrate, VP9, AV1, Opus via stream copy)\n- Removed playback proxies so playback always uses the untouched full-quality original\n- Added desktop Browser sign-in (Firefox recommended) with one-click YouTube Premium verification\n- Includes one-click managed yt-dlp and FFmpeg setup and VLC-style fullscreen cinema player\n\n## 0.1.30 · 2026-11-10\n- Import video or audio already on your phone or computer into the Library\n- Imported files play and open in Studio just like downloads\n- Hold the plus button to download the video link on your clipboard\n\n## 0.1.28 · 2026-09-30\n- Auto-download: paste a link and get a balanced 1080p MP4 without choosing formats\n\n## 0.1.27 · 2026-09-28\n- One filter button for status, media type and sorting\n- Media details and clip history in each card's menu\n\n## 0.1.26 · 2026-09-28\n- Editing sessions save per video and reopen where you left off\n- Smoother editing with proxy previews\n- Combined exports and more output formats"
+      "updatesHistory": "## 0.1.32 · 2026-12-07\n- Unified Downloads and Library into a single Library view for active downloads, saved media, and local imports\n- Added direct Delete button next to every video with optional disk-file removal (safe default for local imports)\n- Added multi-select (checkboxes, Shift+click ranges, Select mode) with bulk delete and Open in new Studio multi-clip editor\n- Added live inline search (/), sort by Newest/Oldest/Name/Size, desktop Grid & Compact List views, quick Rename, and Show in folder\n\n## 0.1.31 · 2026-12-07\n- In-app updates via RykerSoft in Settings for Windows, Linux, and Android with SHA-256 verification\n- Full-quality lossless YouTube downloads by default (1080p Enhanced Bitrate, VP9, AV1, Opus via stream copy)\n- Removed playback proxies so playback always uses the untouched full-quality original\n- Added desktop Browser sign-in (Firefox recommended) with one-click YouTube Premium verification\n- Includes one-click managed yt-dlp and FFmpeg setup and VLC-style fullscreen cinema player\n\n## 0.1.30 · 2026-11-10\n- Import video or audio already on your phone or computer into the Library\n- Imported files play and open in Studio just like downloads\n- Hold the plus button to download the video link on your clipboard\n\n## 0.1.28 · 2026-09-30\n- Auto-download: paste a link and get a balanced 1080p MP4 without choosing formats\n\n## 0.1.27 · 2026-09-28\n- One filter button for status, media type and sorting\n- Media details and clip history in each card's menu\n\n## 0.1.26 · 2026-09-28\n- Editing sessions save per video and reopen where you left off\n- Smoother editing with proxy previews\n- Combined exports and more output formats"
     },
     {
       "packageName": "app.flux.download",
       "name": "yoink. (Android)",
-      "latestVersionCode": 32,
-      "latestVersionName": "0.1.31",
-      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.31/yoink-0.1.31-android.apk",
-      "apkSha256": "793b491d6af583fbcca9a57735dda98b9b00b5b5b768f4dcf26f2a277b756ba0",
+      "latestVersionCode": 33,
+      "latestVersionName": "0.1.32",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/yoink-v0.1.32/yoink-0.1.32-android.apk",
+      "apkSha256": "1794f9be93e2c500fcdf98abb3f9f9d2879e153f65d3dc9fff901da7a1b1957e",
       "icon": "android",
-      "changelog": "In-app updates via RykerSoft in Settings for Windows, Linux, and Android | Full-quality lossless YouTube downloads by default (no forced H.264 downgrade or re-encoding) | Removed playback proxies so playback always uses the full-quality original | Desktop Browser sign-in (Firefox recommended) for YouTube Premium 1080p Enhanced Bitrate",
+      "changelog": "Unified single Library combining active downloads, saved videos, and local media | Direct Delete button on every video with optional disk-file removal | Multi-select with bulk delete and open multiple selected videos together in a new Studio editor session | Inline search, sort by date/name/size, desktop Grid & Compact List views, quick Rename, and Show in folder",
       "screenshots": [
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/yoink/01-library.jpg",
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/yoink/02-studio.jpg"
@@ -561,7 +561,7 @@
       "pro": "Pro supplies the assistant and transcription without your own API keys. Downloads, editing and exports are free.",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/yoink.png",
       "releasedAt": "2026-12-07",
-      "updatesHistory": "## 0.1.31 · 2026-12-07\n- In-app updates via RykerSoft in Settings for Windows, Linux, and Android with SHA-256 verification\n- Full-quality lossless YouTube downloads by default (1080p Enhanced Bitrate, VP9, AV1, Opus via stream copy)\n- Removed playback proxies so playback always uses the untouched full-quality original\n- Added desktop Browser sign-in (Firefox recommended) with one-click YouTube Premium verification\n- Includes one-click managed yt-dlp and FFmpeg setup and VLC-style fullscreen cinema player\n\n## 0.1.30 · 2026-11-10\n- Import video or audio already on your phone or computer into the Library\n- Imported files play and open in Studio just like downloads\n- Hold the plus button to download the video link on your clipboard\n\n## 0.1.28 · 2026-09-30\n- Auto-download: paste a link and get a balanced 1080p MP4 without choosing formats\n\n## 0.1.27 · 2026-09-28\n- One filter button for status, media type and sorting\n- Media details and clip history in each card's menu\n\n## 0.1.26 · 2026-09-28\n- Editing sessions save per video and reopen where you left off\n- Smoother editing with proxy previews\n- Combined exports and more output formats"
+      "updatesHistory": "## 0.1.32 · 2026-12-07\n- Unified Downloads and Library into a single Library view for active downloads, saved media, and local imports\n- Added direct Delete button next to every video with optional disk-file removal (safe default for local imports)\n- Added multi-select (checkboxes, Shift+click ranges, Select mode) with bulk delete and Open in new Studio multi-clip editor\n- Added live inline search (/), sort by Newest/Oldest/Name/Size, desktop Grid & Compact List views, quick Rename, and Show in folder\n\n## 0.1.31 · 2026-12-07\n- In-app updates via RykerSoft in Settings for Windows, Linux, and Android with SHA-256 verification\n- Full-quality lossless YouTube downloads by default (1080p Enhanced Bitrate, VP9, AV1, Opus via stream copy)\n- Removed playback proxies so playback always uses the untouched full-quality original\n- Added desktop Browser sign-in (Firefox recommended) with one-click YouTube Premium verification\n- Includes one-click managed yt-dlp and FFmpeg setup and VLC-style fullscreen cinema player\n\n## 0.1.30 · 2026-11-10\n- Import video or audio already on your phone or computer into the Library\n- Imported files play and open in Studio just like downloads\n- Hold the plus button to download the video link on your clipboard\n\n## 0.1.28 · 2026-09-30\n- Auto-download: paste a link and get a balanced 1080p MP4 without choosing formats\n\n## 0.1.27 · 2026-09-28\n- One filter button for status, media type and sorting\n- Media details and clip history in each card's menu\n\n## 0.1.26 · 2026-09-28\n- Editing sessions save per video and reopen where you left off\n- Smoother editing with proxy previews\n- Combined exports and more output formats"
     },
     {
       "packageName": "com.oddly.app.release",
