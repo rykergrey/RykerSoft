@@ -106,12 +106,12 @@
     {
       "packageName": "com.rykersoft.informant",
       "name": "INFORMANT",
-      "latestVersionCode": 30,
-      "latestVersionName": "1.4.13",
-      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.13/INFORMANT-1.4.13.apk",
-      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.13/INFORMANT-Portable-1.4.13.exe",
+      "latestVersionCode": 34,
+      "latestVersionName": "1.4.17",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.17/INFORMANT-1.4.17.apk",
+      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.17/INFORMANT-Portable-1.4.17.exe",
       "icon": "android",
-      "changelog": "Windows and Linux builds now match Android | Send an article or transcript straight to a CrossPoint e-reader on the same Wi-Fi | A Reader queue for saving now and sending later | Article word counts and reading times stay correct after a refresh",
+      "changelog": "Story Engine is now the default text-to-speech engine for RykerSoft Pro accounts | Transcript TTS switches to a clean sentence view that omits timestamps, splits on sentences, colons and semicolons, and buffers 3 sections ahead | First-class audio URL/file import with in-app player and timestamped transcription | Library multi-select, project creation dialog, icon-only header actions, and hardened transcript retrieval",
       "screenshots": [
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/informant/v1.4.4/01-home.png",
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/informant/v1.4.5/02-video-info.png",
@@ -131,10 +131,10 @@
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/informant/14-bookmarks.jpg"
       ],
       "isGame": false,
-      "apkSha256": "5ab66ef1da103814b6a36b60119c9b2996344dd2bc13c82c90d968f689bebec7",
-      "exeSha256": "399a23d1c8513f4b05f57c3134dd1fc82de061f53015195b2d61219ddeeb3f27",
-      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.13/INFORMANT-1.4.13-linux-x86_64.AppImage",
-      "linuxSha256": "6a84c5d191e63cb91cd827762148d3e403a5d9b94a5bc4ef21020bf5801c50c8",
+      "apkSha256": "0e346e8b3e829743ba9ec257408838b97bee2d15699fde0c3d0d67adb473b8e2",
+      "exeSha256": "9df907e2adef8ba1042e43f88ea533e9ae59781a9e4cea4641c1f612d4e75f3e",
+      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.17/INFORMANT-1.4.17-linux-x86_64.AppImage",
+      "linuxSha256": "41951c3ffde91f0d9fe4d43aad8a519b628a642b5c4f0d045f30d5e4aaf0acba",
       "id": "informant",
       "tagline": "Research YouTube videos, articles and Reddit threads in one place.",
       "description": "INFORMANT is a local workspace for digging into videos, articles and Reddit posts. Import a link, then read or watch it alongside its transcript and comments, and keep notes and bookmarks on each item. Group items into projects when you are ready, and run chat or analysis over what you collected. No YouTube login is needed.",
@@ -146,10 +146,10 @@
         "A floating player that keeps playing while you read",
         "Share a link from another Android app straight into INFORMANT"
       ],
-      "pro": "AI chat and AI actions such as summaries and key takeaways need Pro access or your own API keys.",
+      "pro": "Story Engine text-to-speech, AI chat, and AI actions such as summaries and key takeaways use your RykerSoft Pro session automatically or your own keys.",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/informant.png",
-      "releasedAt": "2026-10-14",
-      "updatesHistory": "## 1.4.13 · 2026-10-13\n- Windows and Linux builds now match Android\n- Send an article or transcript straight to a CrossPoint e-reader on the same Wi-Fi\n- A Reader queue for saving now and sending later\n- Article word counts and reading times stay correct after a refresh\n\n## 1.4.12 · 2026-10-13\n- More complete article imports, including Daily Mail\n- Articles keep their paragraphs, captions and images\n- Articles are fetched on your device, not through a third-party service\n\n## 1.4.5 · 2026-10-10\n- Imported links appear on the home screen and open straight away\n- Add to project moves an item into a project later"
+      "releasedAt": "2026-12-07",
+      "updatesHistory": "## 1.4.17 · 2026-12-07\n- Story Engine is now the default text-to-speech engine for RykerSoft Pro accounts\n- Transcript TTS switches to a sentence view that omits timestamps, splits on sentences, colons and semicolons, and buffers 3 sections ahead\n- First-class audio URL and file import with an in-app player and timestamped transcription\n- Library multi-select, dedicated project creation dialog, icon-only header actions, and hardened transcript retrieval\n\n## 1.4.13 · 2026-10-13\n- Windows and Linux builds now match Android\n- Send an article or transcript straight to a CrossPoint e-reader on the same Wi-Fi\n- A Reader queue for saving now and sending later\n- Article word counts and reading times stay correct after a refresh\n\n## 1.4.12 · 2026-10-13\n- More complete article imports, including Daily Mail\n- Articles keep their paragraphs, captions and images\n- Articles are fetched on your device, not through a third-party service\n\n## 1.4.5 · 2026-10-10\n- Imported links appear on the home screen and open straight away\n- Add to project moves an item into a project later"
     },
     {
       "packageName": "com.rykersoft.rush",
