@@ -108,6 +108,30 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Live collaborative INFORMANT sessions (capability-link access for Google-signed-in users)
+    match /informantShares/{shareId} {
+      allow get: if isGoogleSession();
+      allow list: if isGoogleSession()
+        && (
+          resource.data.ownerUid == request.auth.uid
+          || (resource.data.memberUids is list && resource.data.memberUids.hasAny([request.auth.uid]))
+        );
+      allow create: if isGoogleSession()
+        && request.resource.data.id == shareId
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.kind in ['item', 'project'];
+      allow update: if isGoogleSession()
+        && request.resource.data.id == shareId
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.kind == resource.data.kind;
+      allow delete: if isGoogleSession()
+        && (resource.data.ownerUid == request.auth.uid || isAdminEmail());
+
+      match /artifacts/{artifactKey} {
+        allow read, write: if isGoogleSession();
+      }
+    }
+
     // Legacy single-doc path (unused; deny)
     match /config/providerKeys {
       allow read, write: if false;

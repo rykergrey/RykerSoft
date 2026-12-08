@@ -170,3 +170,79 @@ test("entitlements and provider keys stay user- and package-scoped", async () =>
   await assertSucceeds(getDoc(doc(passwordOwnerDb, "users", USER_ID, "entitlements", "apps")));
   await assertFails(getDoc(doc(passwordOwnerDb, "providerKeys", INFORMANT)));
 });
+
+test("informantShares supports Google-authenticated collaboration and blocks anonymous/password access", async () => {
+  const ownerDb = testEnvironment.authenticatedContext(USER_ID, GOOGLE).firestore();
+  const collaboratorDb = testEnvironment.authenticatedContext(OTHER_USER_ID, GOOGLE).firestore();
+  const passwordDb = testEnvironment.authenticatedContext(USER_ID, {
+    firebase: { sign_in_provider: "password" },
+  }).firestore();
+  const anonymousDb = testEnvironment.unauthenticatedContext().firestore();
+
+  const shareId = "AbCdEfGh23456789XyZ123";
+  const sharePayload = {
+    id: shareId,
+    kind: "item",
+    title: "Shared Research Item",
+    ownerUid: USER_ID,
+    memberUids: [USER_ID],
+    videos: [],
+    videoSettings: {},
+  };
+
+  // Anonymous and password sessions cannot create or read shared sessions
+  await assertFails(setDoc(doc(anonymousDb, "informantShares", shareId), sharePayload));
+  await assertFails(setDoc(doc(passwordDb, "informantShares", shareId), sharePayload));
+
+  // Google user can create their own share session and artifacts
+  await assertSucceeds(setDoc(doc(ownerDb, "informantShares", shareId), sharePayload));
+  await assertSucceeds(
+    setDoc(doc(ownerDb, "informantShares", shareId, "artifacts", "notes_v1"), {
+      key: "notes_v1",
+      kind: "notes",
+      videoId: "v1",
+      payload: { content: "Initial notes" },
+      updatedAt: 1,
+      updatedByUid: USER_ID,
+      updatedByName: "Owner",
+    }),
+  );
+
+  // Another Google user with the link can read, update, and add/edit artifacts
+  await assertSucceeds(getDoc(doc(collaboratorDb, "informantShares", shareId)));
+  await assertSucceeds(
+    setDoc(
+      doc(collaboratorDb, "informantShares", shareId),
+      { memberUids: [USER_ID, OTHER_USER_ID], title: "Updated Title" },
+      { merge: true },
+    ),
+  );
+  await assertSucceeds(
+    setDoc(
+      doc(collaboratorDb, "informantShares", shareId, "artifacts", "analyses_v1"),
+      {
+        key: "analyses_v1",
+        kind: "analyses",
+        videoId: "v1",
+        payload: { result_podcast: "{}" },
+        updatedAt: 2,
+        updatedByUid: OTHER_USER_ID,
+        updatedByName: "Collaborator",
+      },
+      { merge: true },
+    ),
+  );
+
+  // Collaborator cannot hijack ownerUid or delete someone else's session
+  await assertFails(
+    setDoc(
+      doc(collaboratorDb, "informantShares", shareId),
+      { ownerUid: OTHER_USER_ID },
+      { merge: true },
+    ),
+  );
+  await assertFails(deleteDoc(doc(collaboratorDb, "informantShares", shareId)));
+
+  // Owner can delete their own session
+  await assertSucceeds(deleteDoc(doc(ownerDb, "informantShares", shareId)));
+});
