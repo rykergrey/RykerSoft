@@ -1,6 +1,8 @@
 package com.rykersoft.appmanager.entitlements
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HyperscribeProviderKeysTest {
@@ -9,5 +11,56 @@ class HyperscribeProviderKeysTest {
         assertEquals(mobile, providerKeyPackage("com.rykersoft.hyperscribedesktop"))
         assertEquals(mobile, providerKeyPackage(mobile))
         assertEquals("other.app", providerKeyPackage("other.app"))
+    }
+
+    @Test fun `hyperscribe and informant manifests include voicehouse and scribehouse fields`() {
+        val expectedShared = setOf("voicehouseConnection", "scribehouseUrl", "scribehouseApiKey")
+        val hyperscribeNames = HYPERSCRIBE_CREDENTIAL_FIELDS.map(AdminCredentialField::field).toSet()
+        val informantNames = AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS.map(AdminCredentialField::field).toSet()
+
+        assertTrue(hyperscribeNames.containsAll(expectedShared))
+        assertTrue(informantNames.containsAll(expectedShared))
+        HYPERSCRIBE_CREDENTIAL_FIELDS.filter { it.field in expectedShared }.forEach {
+            assertFalse("${it.field} should be optional", it.required)
+        }
+        AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS.filter { it.field in expectedShared }.forEach {
+            assertFalse("${it.field} should be optional", it.required)
+        }
+    }
+
+    @Test fun `manifest merge adds missing fields without stripping existing custom firestore fields`() {
+        val existingFromFirestore = listOf(
+            AdminCredentialField("gemini", "Custom Gemini Label", "gemini", required = false),
+            AdminCredentialField("openai", "OpenAI API key", "openai", required = false),
+            AdminCredentialField("customProvider", "Custom endpoint key", "custom", required = false)
+        )
+
+        assertFalse(hasAllDeclaredFields(existingFromFirestore, HYPERSCRIBE_CREDENTIAL_FIELDS))
+
+        val merged = mergeCredentialFields(existingFromFirestore, HYPERSCRIBE_CREDENTIAL_FIELDS)
+        val mergedNames = merged.map(AdminCredentialField::field)
+
+        assertEquals(mergedNames.distinct(), mergedNames)
+        assertTrue("custom field must survive merge", "customProvider" in mergedNames)
+        assertEquals("Custom Gemini Label", merged.first { it.field == "gemini" }.label)
+        assertTrue(hasAllDeclaredFields(merged, HYPERSCRIBE_CREDENTIAL_FIELDS))
+        assertTrue("voicehouseConnection" in mergedNames)
+        assertTrue("scribehouseUrl" in mergedNames)
+        assertTrue("scribehouseApiKey" in mergedNames)
+    }
+
+    @Test fun `parseCredentialFields tolerates missing optional properties and skips malformed entries`() {
+        val parsed = parseCredentialFields(
+            listOf(
+                mapOf("field" to "voicehouseConnection", "label" to "Story Engine code", "provider" to "voicehouse", "required" to false),
+                mapOf("field" to "customKey"),
+                mapOf("field" to "   "),
+                "not-a-map"
+            )
+        )
+
+        assertEquals(2, parsed.size)
+        assertEquals(AdminCredentialField("voicehouseConnection", "Story Engine code", "voicehouse", false), parsed[0])
+        assertEquals(AdminCredentialField("customKey", "customKey", "customKey", true), parsed[1])
     }
 }

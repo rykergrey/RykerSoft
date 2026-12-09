@@ -20,6 +20,59 @@ internal fun providerKeyPackage(packageId: String): String = when (packageId) {
     else -> packageId
 }
 
+internal val HYPERSCRIBE_CREDENTIAL_FIELDS: List<AdminCredentialField> = listOf(
+    AdminCredentialField("gemini", "Google Gemini API key", "gemini", required = false),
+    AdminCredentialField("openai", "OpenAI API key", "openai", required = false),
+    AdminCredentialField("groq", "Groq API key", "groq", required = false),
+    AdminCredentialField("elevenlabs", "ElevenLabs API key", "elevenlabs", required = false),
+    AdminCredentialField("voicehouseConnection", "Story Engine connection code", "voicehouse", required = false),
+    AdminCredentialField("scribehouseUrl", "ScribeHouse URL", "scribehouse", required = false),
+    AdminCredentialField("scribehouseApiKey", "ScribeHouse API key", "scribehouse", required = false)
+)
+
+internal fun parseCredentialFields(raw: Any?): List<AdminCredentialField> =
+    (raw as? List<*>)
+        .orEmpty()
+        .mapNotNull { entry ->
+            val map = entry as? Map<*, *> ?: return@mapNotNull null
+            val field = (map["field"] as? String)?.trim()?.takeIf(String::isNotBlank) ?: return@mapNotNull null
+            AdminCredentialField(
+                field = field,
+                label = (map["label"] as? String).orEmpty().ifBlank { field },
+                provider = (map["provider"] as? String).orEmpty().ifBlank { field },
+                required = map["required"] as? Boolean ?: true
+            )
+        }
+
+/**
+ * Merges declared manifest fields into the existing Firestore field list without stripping any
+ * custom fields already stored in Firestore.
+ */
+internal fun mergeCredentialFields(
+    existing: List<AdminCredentialField>,
+    declared: List<AdminCredentialField>
+): List<AdminCredentialField> {
+    val merged = LinkedHashMap<String, AdminCredentialField>()
+    existing.forEach { field -> merged.putIfAbsent(field.field, field) }
+    declared.forEach { field -> merged.putIfAbsent(field.field, field) }
+    return merged.values.toList()
+}
+
+internal fun hasAllDeclaredFields(
+    existing: List<AdminCredentialField>,
+    declared: List<AdminCredentialField>
+): Boolean {
+    val existingNames = existing.mapTo(hashSetOf(), AdminCredentialField::field)
+    return declared.all { it.field in existingNames }
+}
+
+private fun AdminCredentialField.toFirestoreMap(): Map<String, Any> = mapOf(
+    "field" to field,
+    "label" to label,
+    "provider" to provider,
+    "required" to required
+)
+
 private const val ADMIN_EMAIL = "heavensounds@gmail.com"
 
 data class HubAccountState(
@@ -234,18 +287,7 @@ class EntitlementRepository(private val context: Context) {
         val capabilityDocs = db.collection("appCapabilities").get().await().documents
         val apps = capabilityDocs.mapNotNull { document ->
             if (document.getBoolean("proEnabled") != true) return@mapNotNull null
-            val credentialFields = (document.get("credentialFields") as? List<*>)
-                .orEmpty()
-                .mapNotNull { raw ->
-                    val entry = raw as? Map<*, *> ?: return@mapNotNull null
-                    val field = entry["field"] as? String ?: return@mapNotNull null
-                    AdminCredentialField(
-                        field = field,
-                        label = (entry["label"] as? String).orEmpty().ifBlank { field },
-                        provider = (entry["provider"] as? String).orEmpty().ifBlank { field },
-                        required = entry["required"] as? Boolean ?: true
-                    )
-                }
+            val credentialFields = parseCredentialFields(document.get("credentialFields"))
             val configured = db.collection("providerKeys").document(providerKeyPackage(document.id)).get().await()
                 .data.orEmpty()
                 .filterValues { it is String && it.isNotBlank() }
@@ -275,31 +317,10 @@ class EntitlementRepository(private val context: Context) {
         val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
         val ref = db.collection("appCapabilities").document(AiUnlockPackages.INFORMANT)
         val current = ref.get().await()
-        val existingFields = (current.get("credentialFields") as? List<*>)
-            .orEmpty()
-            .mapNotNull { raw ->
-                val entry = raw as? Map<*, *> ?: return@mapNotNull null
-                val field = entry["field"] as? String ?: return@mapNotNull null
-                AdminCredentialField(
-                    field = field,
-                    label = (entry["label"] as? String).orEmpty().ifBlank { field },
-                    provider = (entry["provider"] as? String).orEmpty().ifBlank { field },
-                    required = entry["required"] as? Boolean ?: true
-                )
-            }
-        val mergedFields = (existingFields + AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS)
-            .associateBy { it.field }
-            .values
-            .map { field ->
-                mapOf(
-                    "field" to field.field,
-                    "label" to field.label,
-                    "provider" to field.provider,
-                    "required" to field.required
-                )
-            }
-        val openAiAlreadyDeclared = existingFields.any { it.field == "openai" }
-        if (current.exists() && openAiAlreadyDeclared) return
+        val existingFields = parseCredentialFields(current.get("credentialFields"))
+        if (current.exists() && hasAllDeclaredFields(existingFields, AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS)) return
+        val mergedFields = mergeCredentialFields(existingFields, AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS)
+            .map(AdminCredentialField::toFirestoreMap)
 
         ref.set(
             mapOf(
@@ -314,47 +335,32 @@ class EntitlementRepository(private val context: Context) {
         ).await()
     }
 
-    /** Publish Mobile and Desktop trusted-family Pro capability records. */
+    /** Publish Mobile and Desktop trusted-family Pro capability records, preserving custom fields. */
     private suspend fun ensureHyperscribeCapabilityManifests() {
         requireAdmin()
         val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
-        val mobileFields = listOf(
-            AdminCredentialField("gemini", "Google Gemini API key", "gemini", required = false),
-            AdminCredentialField("openai", "OpenAI API key", "openai", required = false),
-            AdminCredentialField("groq", "Groq API key", "groq", required = false),
-            AdminCredentialField("elevenlabs", "ElevenLabs API key", "elevenlabs", required = false)
-        )
         val manifests = listOf(
-            Triple("com.rykersoft.hyperscribemobile", "Hyperscribe Mobile", mobileFields),
-            Triple("com.rykersoft.hyperscribedesktop", "Hyperscribe Desktop", mobileFields)
+            Triple("com.rykersoft.hyperscribemobile", "Hyperscribe Mobile", HYPERSCRIBE_CREDENTIAL_FIELDS),
+            Triple("com.rykersoft.hyperscribedesktop", "Hyperscribe Desktop", HYPERSCRIBE_CREDENTIAL_FIELDS)
         )
 
         for ((packageId, displayName, fields) in manifests) {
             val proEnabled = fields.isNotEmpty()
             val providerModel = if (proEnabled) "trusted-family" else "none"
-            val fieldMaps = fields.map { field ->
-                mapOf(
-                    "field" to field.field,
-                    "label" to field.label,
-                    "provider" to field.provider,
-                    "required" to field.required
-                )
-            }
             val ref = db.collection("appCapabilities").document(packageId)
             val current = ref.get().await()
-            val currentFieldNames = (current.get("credentialFields") as? List<*>)
-                .orEmpty()
-                .mapNotNull { (it as? Map<*, *>)?.get("field") as? String }
-                .toSet()
+            val existingFields = parseCredentialFields(current.get("credentialFields"))
             val alreadyCurrent = current.exists() &&
                 current.getString("packageName") == packageId &&
                 current.getString("displayName") == displayName &&
                 current.getBoolean("proEnabled") == proEnabled &&
                 current.getString("providerModel") == providerModel &&
                 current.getString("providerKeysPackage") == providerKeyPackage(packageId) &&
-                currentFieldNames == fields.map(AdminCredentialField::field).toSet()
+                hasAllDeclaredFields(existingFields, fields)
             if (alreadyCurrent) continue
 
+            val mergedFields = mergeCredentialFields(existingFields, fields)
+                .map(AdminCredentialField::toFirestoreMap)
             ref.set(
                 mapOf(
                     "packageName" to packageId,
@@ -362,7 +368,7 @@ class EntitlementRepository(private val context: Context) {
                     "proEnabled" to proEnabled,
                     "providerModel" to providerModel,
                     "providerKeysPackage" to providerKeyPackage(packageId),
-                    "credentialFields" to fieldMaps,
+                    "credentialFields" to mergedFields,
                     "updatedAt" to FieldValue.serverTimestamp()
                 ),
                 SetOptions.merge()

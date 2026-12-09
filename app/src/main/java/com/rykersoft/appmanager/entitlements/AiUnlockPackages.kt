@@ -17,7 +17,10 @@ object AiUnlockPackages {
         AdminCredentialField("youtube", "YouTube Data API key", "youtube", required = false),
         AdminCredentialField("transcript", "YouTube Transcript API key", "transcript", required = false),
         AdminCredentialField("webshare", "Webshare proxy key", "webshare", required = false),
-        AdminCredentialField("elevenLabs", "ElevenLabs API key", "elevenlabs", required = false)
+        AdminCredentialField("elevenLabs", "ElevenLabs API key", "elevenlabs", required = false),
+        AdminCredentialField("voicehouseConnection", "Story Engine connection code", "voicehouse", required = false),
+        AdminCredentialField("scribehouseUrl", "ScribeHouse URL", "scribehouse", required = false),
+        AdminCredentialField("scribehouseApiKey", "ScribeHouse API key", "scribehouse", required = false)
     )
 
     fun displayName(packageId: String): String = when (packageId) {
