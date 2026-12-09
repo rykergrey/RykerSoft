@@ -106,12 +106,12 @@
     {
       "packageName": "com.rykersoft.informant",
       "name": "INFORMANT",
-      "latestVersionCode": 35,
-      "latestVersionName": "1.4.18",
-      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.18/INFORMANT-1.4.18.apk",
-      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.18/INFORMANT-Portable-1.4.18.exe",
+      "latestVersionCode": 36,
+      "latestVersionName": "1.4.19",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.19/INFORMANT-1.4.19.apk",
+      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.19/INFORMANT-Setup-1.4.19.exe",
       "icon": "android",
-      "changelog": "New Listen / Podcast tab with multi-tab source selection, 6 presets, custom natural-language builder, Story Engine multi-voice casting & deliveries, progressive 3-section lookahead playback, MP3 download, and bottom listener call-in Q&A | Native Android background playback Foreground Service with lock-screen MediaSession controls | Moved Send to reader off the tab bar into the long-press tab context menu | Live collaborative session sharing via link for items and projects using Google Sign-In",
+      "changelog": "Windows NSIS Setup installer with built-in desktop auto-updater and automatic migration of legacy portable libraries | App-wide Dossier Wire UI overhaul and polish | Fixed find-in-tab search highlighting and navigation across transcripts, notes, comments, AI tabs, and multi-video panels | Automatic Story Engine Pro key sync",
       "screenshots": [
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/informant/v1.4.4/01-home.png",
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/informant/v1.4.5/02-video-info.png",
@@ -131,10 +131,10 @@
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/informant/14-bookmarks.jpg"
       ],
       "isGame": false,
-      "apkSha256": "d934ff78b5291c18f9ec73eea211d582aab03709ee73b80d621abdbc77194647",
-      "exeSha256": "df44864bee1c6af2de679ce435b07ba591f269717f0b5a10ff5460ef5b2c504c",
-      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.18/INFORMANT-1.4.18-linux-x86_64.AppImage",
-      "linuxSha256": "0ad8aa97fc057b926edb9717a15f9ba33bebedfdff15c2823b90f38c9738bf78",
+      "apkSha256": "9874d50e6f51ea8e1f3781e8dfd398e141fc11dbdccd677422df4baecabd2b14",
+      "exeSha256": "45b524d2c0d1e6886deccd2257f388d19e18cb8898c214664baa46cc53d0f3af",
+      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.4.19/INFORMANT-1.4.19-linux-x86_64.AppImage",
+      "linuxSha256": "d35548a365cc2f4d3a229b381c3c0925144c2bfd03e8a274f3e61d53df5db88b",
       "id": "informant",
       "tagline": "Research YouTube videos, articles and Reddit threads in one place.",
       "description": "INFORMANT is a local workspace for digging into videos, articles and Reddit posts. Import a link, then read or watch it alongside its transcript and comments, and keep notes and bookmarks on each item. Group items into projects when you are ready, and run chat or analysis over what you collected. No YouTube login is needed.",
@@ -148,8 +148,8 @@
       ],
       "pro": "Story Engine text-to-speech, AI chat, and AI actions such as summaries and key takeaways use your RykerSoft Pro session automatically or your own keys.",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/informant.png",
-      "releasedAt": "2026-12-08",
-      "updatesHistory": "## 1.4.18 · 2026-12-08\n- New Listen / Podcast tab with multi-tab source selection, 6 presets, custom natural-language builder, Story Engine multi-voice casting & deliveries, progressive 3-section lookahead playback, read-along transcript, MP3 download, and bottom listener call-in Q&A\n- Native Android background playback Foreground Service with lock-screen MediaSession controls, audio focus, and wake lock\n- Moved Send to reader off the tab bar into the long-press tab context menu alongside Listen / Podcast, Copy content, and Close tab\n- Live collaborative session sharing via link for standalone items and projects using Google Sign-In and real-time Firestore sync\n\n## 1.4.17 · 2026-12-07\n- Story Engine is now the default text-to-speech engine for RykerSoft Pro accounts\n- Transcript TTS switches to a sentence view that omits timestamps, splits on sentences, colons and semicolons, and buffers 3 sections ahead\n- First-class audio URL and file import with an in-app player and timestamped transcription\n- Library multi-select, dedicated project creation dialog, icon-only header actions, and hardened transcript retrieval\n\n## 1.4.13 · 2026-10-13\n- Windows and Linux builds now match Android\n- Send an article or transcript straight to a CrossPoint e-reader on the same Wi-Fi\n- A Reader queue for saving now and sending later\n- Article word counts and reading times stay correct after a refresh\n\n## 1.4.12 · 2026-10-13\n- More complete article imports, including Daily Mail\n- Articles keep their paragraphs, captions and images\n- Articles are fetched on your device, not through a third-party service\n\n## 1.4.5 · 2026-10-10\n- Imported links appear on the home screen and open straight away\n- Add to project moves an item into a project later"
+      "releasedAt": "2026-12-09",
+      "updatesHistory": "## 1.4.19 · 2026-12-09\n- Replaced the Windows portable binary with an NSIS Setup installer (INFORMANT-Setup-1.4.19.exe) featuring standard %APPDATA%\\INFORMANT storage, automatic one-time migration of legacy Downloads portable libraries, and a built-in desktop auto-updater\n- Overhauled the UI app-wide to the Dossier Wire design system with refined typography, contrast, and polish\n- Fixed find-in-tab search highlighting and navigation across transcripts, notes, comments, rich-text editors, AI actions, and multi-video panels\n- Synced Story Engine Pro credentials automatically via RykerSoft Pro access\n\n## 1.4.18 · 2026-12-08\n- New Listen / Podcast tab with multi-tab source selection, 6 presets, custom natural-language builder, Story Engine multi-voice casting & deliveries, progressive 3-section lookahead playback, read-along transcript, MP3 download, and bottom listener call-in Q&A\n- Native Android background playback Foreground Service with lock-screen MediaSession controls, audio focus, and wake lock\n- Moved Send to reader off the tab bar into the long-press tab context menu alongside Listen / Podcast, Copy content, and Close tab\n- Live collaborative session sharing via link for standalone items and projects using Google Sign-In and real-time Firestore sync\n\n## 1.4.17 · 2026-12-07\n- Story Engine is now the default text-to-speech engine for RykerSoft Pro accounts\n- Transcript TTS switches to a sentence view that omits timestamps, splits on sentences, colons and semicolons, and buffers 3 sections ahead\n- First-class audio URL and file import with an in-app player and timestamped transcription\n- Library multi-select, dedicated project creation dialog, icon-only header actions, and hardened transcript retrieval\n\n## 1.4.13 · 2026-10-13\n- Windows and Linux builds now match Android\n- Send an article or transcript straight to a CrossPoint e-reader on the same Wi-Fi\n- A Reader queue for saving now and sending later\n- Article word counts and reading times stay correct after a refresh\n\n## 1.4.12 · 2026-10-13\n- More complete article imports, including Daily Mail\n- Articles keep their paragraphs, captions and images\n- Articles are fetched on your device, not through a third-party service\n\n## 1.4.5 · 2026-10-10\n- Imported links appear on the home screen and open straight away\n- Add to project moves an item into a project later"
     },
     {
       "packageName": "com.rykersoft.rush",
