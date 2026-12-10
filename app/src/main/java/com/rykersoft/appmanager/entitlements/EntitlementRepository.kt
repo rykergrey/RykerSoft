@@ -30,6 +30,19 @@ internal val HYPERSCRIBE_CREDENTIAL_FIELDS: List<AdminCredentialField> = listOf(
     AdminCredentialField("scribehouseApiKey", "ScribeHouse API key", "scribehouse", required = false)
 )
 
+internal val INDEX_ASSISTANT_CREDENTIAL_FIELDS: List<AdminCredentialField> = HYPERSCRIBE_CREDENTIAL_FIELDS
+
+internal val SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS: List<AdminCredentialField> = listOf(
+    AdminCredentialField("voicehouseConnection", "Story Engine connection code", "voicehouse", required = false),
+    AdminCredentialField("scribehouseUrl", "ScribeHouse URL", "scribehouse", required = false),
+    AdminCredentialField("scribehouseApiKey", "ScribeHouse API key", "scribehouse", required = false)
+)
+
+internal val SHARED_SCRIBEHOUSE_FIELDS: List<AdminCredentialField> = listOf(
+    AdminCredentialField("scribehouseUrl", "ScribeHouse URL", "scribehouse", required = false),
+    AdminCredentialField("scribehouseApiKey", "ScribeHouse API key", "scribehouse", required = false)
+)
+
 internal fun parseCredentialFields(raw: Any?): List<AdminCredentialField> =
     (raw as? List<*>)
         .orEmpty()
@@ -284,6 +297,7 @@ class EntitlementRepository(private val context: Context) {
         val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
         ensureInformantCapabilityManifest()
         ensureHyperscribeCapabilityManifests()
+        ensureSharedSpeechCapabilityManifests()
         val capabilityDocs = db.collection("appCapabilities").get().await().documents
         val apps = capabilityDocs.mapNotNull { document ->
             if (document.getBoolean("proEnabled") != true) return@mapNotNull null
@@ -341,7 +355,8 @@ class EntitlementRepository(private val context: Context) {
         val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
         val manifests = listOf(
             Triple("com.rykersoft.hyperscribemobile", "Hyperscribe Mobile", HYPERSCRIBE_CREDENTIAL_FIELDS),
-            Triple("com.rykersoft.hyperscribedesktop", "Hyperscribe Desktop", HYPERSCRIBE_CREDENTIAL_FIELDS)
+            Triple("com.rykersoft.hyperscribedesktop", "Hyperscribe Desktop", HYPERSCRIBE_CREDENTIAL_FIELDS),
+            Triple("com.rykersoft.indexassistant", "Index Assistant", INDEX_ASSISTANT_CREDENTIAL_FIELDS)
         )
 
         for ((packageId, displayName, fields) in manifests) {
@@ -368,6 +383,38 @@ class EntitlementRepository(private val context: Context) {
                     "proEnabled" to proEnabled,
                     "providerModel" to providerModel,
                     "providerKeysPackage" to providerKeyPackage(packageId),
+                    "credentialFields" to mergedFields,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                ),
+                SetOptions.merge()
+            ).await()
+        }
+    }
+
+    /** Ensure Story Engine and ScribeHouse fields exist on already-registered Pro apps without clobbering existing fields. */
+    private suspend fun ensureSharedSpeechCapabilityManifests() {
+        requireAdmin()
+        val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
+        val additions = listOf(
+            "com.rykersoft.superthinking" to SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+            "com.superstorycraft.ing" to listOf(
+                AdminCredentialField("groq", "Groq API key", "groq", required = false)
+            ) + SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+            "com.rykersoft.bettertracking" to SHARED_SCRIBEHOUSE_FIELDS,
+            "com.rykersoft.photocrafting" to SHARED_SCRIBEHOUSE_FIELDS,
+            "com.rykersoft.yoink" to SHARED_SCRIBEHOUSE_FIELDS,
+            "com.rykersoft.fieldrecorder" to SHARED_SCRIBEHOUSE_FIELDS
+        )
+        for ((packageId, requiredFields) in additions) {
+            val ref = db.collection("appCapabilities").document(packageId)
+            val current = ref.get().await()
+            if (!current.exists() || current.getBoolean("proEnabled") != true) continue
+            val existingFields = parseCredentialFields(current.get("credentialFields"))
+            if (hasAllDeclaredFields(existingFields, requiredFields)) continue
+            val mergedFields = mergeCredentialFields(existingFields, requiredFields)
+                .map(AdminCredentialField::toFirestoreMap)
+            ref.set(
+                mapOf(
                     "credentialFields" to mergedFields,
                     "updatedAt" to FieldValue.serverTimestamp()
                 ),

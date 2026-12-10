@@ -13,14 +13,19 @@ class HyperscribeProviderKeysTest {
         assertEquals("other.app", providerKeyPackage("other.app"))
     }
 
-    @Test fun `hyperscribe and informant manifests include voicehouse and scribehouse fields`() {
+    @Test fun `hyperscribe, index assistant, and informant manifests include voicehouse and scribehouse fields`() {
         val expectedShared = setOf("voicehouseConnection", "scribehouseUrl", "scribehouseApiKey")
         val hyperscribeNames = HYPERSCRIBE_CREDENTIAL_FIELDS.map(AdminCredentialField::field).toSet()
+        val indexAssistantNames = INDEX_ASSISTANT_CREDENTIAL_FIELDS.map(AdminCredentialField::field).toSet()
         val informantNames = AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS.map(AdminCredentialField::field).toSet()
 
         assertTrue(hyperscribeNames.containsAll(expectedShared))
+        assertTrue(indexAssistantNames.containsAll(expectedShared))
         assertTrue(informantNames.containsAll(expectedShared))
         HYPERSCRIBE_CREDENTIAL_FIELDS.filter { it.field in expectedShared }.forEach {
+            assertFalse("${it.field} should be optional", it.required)
+        }
+        INDEX_ASSISTANT_CREDENTIAL_FIELDS.filter { it.field in expectedShared }.forEach {
             assertFalse("${it.field} should be optional", it.required)
         }
         AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS.filter { it.field in expectedShared }.forEach {
