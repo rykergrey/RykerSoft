@@ -72,6 +72,32 @@ service cloud.firestore {
         // Legacy reusable-code flow is retired. Existing records remain server-only.
         allow read, write: if false;
       }
+
+      // Personal INFORMANT cross-device cloud sync (strictly owner-scoped, Google-authenticated).
+      // Covers profile/settings/wire states, standalone items, projects, artifacts, and Wire sources.
+      match /informantSync/{docId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+      }
+
+      match /informantItems/{itemId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+
+        match /artifacts/{artifactKey} {
+          allow read, write: if isGoogleSession() && isOwner(uid);
+        }
+      }
+
+      match /informantProjects/{projectId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+
+        match /artifacts/{artifactKey} {
+          allow read, write: if isGoogleSession() && isOwner(uid);
+        }
+      }
+
+      match /informantWire/{feedId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+      }
     }
 
     match /appCapabilities/{packageId} {

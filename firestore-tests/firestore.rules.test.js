@@ -246,3 +246,39 @@ test("informantShares supports Google-authenticated collaboration and blocks ano
   // Owner can delete their own session
   await assertSucceeds(deleteDoc(doc(ownerDb, "informantShares", shareId)));
 });
+
+test("personal INFORMANT cloud sync is strictly owner-scoped and requires Google sign-in", async () => {
+  const ownerDb = testEnvironment.authenticatedContext(USER_ID, GOOGLE).firestore();
+  const otherDb = testEnvironment.authenticatedContext(OTHER_USER_ID, GOOGLE).firestore();
+  const passwordDb = testEnvironment.authenticatedContext(USER_ID, {
+    firebase: { sign_in_provider: "password" },
+  }).firestore();
+  const anonymousDb = testEnvironment.unauthenticatedContext().firestore();
+
+  const paths = [
+    ["users", USER_ID, "informantSync", "profile"],
+    ["users", USER_ID, "informantItems", "item-1"],
+    ["users", USER_ID, "informantItems", "item-1", "artifacts", "notes_item-1"],
+    ["users", USER_ID, "informantProjects", "proj-1"],
+    ["users", USER_ID, "informantProjects", "proj-1", "artifacts", "project_chat"],
+    ["users", USER_ID, "informantWire", "feed-1"],
+  ];
+
+  for (const segments of paths) {
+    // Owner with Google session can write, read, and delete
+    await assertSucceeds(setDoc(doc(ownerDb, ...segments), { updatedAt: 1, ok: true }));
+    await assertSucceeds(getDoc(doc(ownerDb, ...segments)));
+
+    // Other users, legacy password sessions, and anonymous sessions are blocked
+    await assertFails(getDoc(doc(otherDb, ...segments)));
+    await assertFails(setDoc(doc(otherDb, ...segments), { updatedAt: 2 }));
+    await assertFails(deleteDoc(doc(otherDb, ...segments)));
+    await assertFails(getDoc(doc(passwordDb, ...segments)));
+    await assertFails(setDoc(doc(passwordDb, ...segments), { updatedAt: 2 }));
+    await assertFails(getDoc(doc(anonymousDb, ...segments)));
+    await assertFails(setDoc(doc(anonymousDb, ...segments), { updatedAt: 2 }));
+
+    // Owner can clean up their own doc
+    await assertSucceeds(deleteDoc(doc(ownerDb, ...segments)));
+  }
+});
