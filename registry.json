@@ -110,7 +110,7 @@
       "latestVersionCode": 43,
       "latestVersionName": "1.6.0",
       "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.6.0/INFORMANT-1.6.0.apk",
-      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.5.4/INFORMANT-Setup-1.5.4.exe",
+      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.6.1/INFORMANT-Setup-1.6.1.exe",
       "icon": "android",
       "changelog": "On Android, tap the floating + to preview and import a clipboard link or text, type a URL, or choose a file | See each item’s tab count on Home and share an item or project from its three-dot menu | Send an independent copy, share a read-only view, or work together on a shared copy. Choose which tabs to include and who can edit them | Discover public research and polls on the same YouTube video. Review a summary, claims report, note, or comment before publishing it | Hear the claim, quote, and verdict announced separately and follow the highlighted text as it plays | Back and Home now keep you on the library screen after you leave a project with multiple items",
       "screenshots": [
@@ -135,12 +135,12 @@
       ],
       "isGame": false,
       "apkSha256": "45965e41567623e6fdafbe82893e548932735fe36d07b1f4760d5dc02fb43090",
-      "exeSha256": "3221ab7d9971eaf46ff80eaa80067343e2049431df3d135f435124895bca0600",
-      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.5.5/INFORMANT-1.5.5-linux-x86_64.AppImage",
-      "linuxSha256": "4328408a82b80ad1e65a77bdc5865d1b9b613ee279d0d3c1db4ad32863f2c4f9",
+      "exeSha256": "496712a284c68f4c46d8dc51051ee338d28b2f7365cdca92941b8cce32cb5437",
+      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/informant-v1.6.1/INFORMANT-1.6.1-linux-x86_64.AppImage",
+      "linuxSha256": "23be92619d00c6a521d6043bb02e0a7dfbefd2ef06200344e59428496b3d0005",
       "id": "informant",
       "tagline": "Research YouTube videos, articles and Reddit threads in one place.",
-      "description": "INFORMANT is a local workspace for digging into videos, articles and Reddit posts. Import a link, then read or watch it alongside its transcript and comments, and keep notes and bookmarks on each item. Group items into projects when you are ready, run chat or analysis over what you collected, and optionally sign in with Google to sync your library, projects, settings, and Wire across all your devices. No YouTube login is needed. On Android, send a copy of selected tabs, share a read-only view, or work together on a separate copy. Open a YouTube video to discover public research and polls.",
+      "description": "INFORMANT is a local workspace for digging into videos, articles and Reddit posts. Import a link, then read or watch it alongside its transcript and comments, and keep notes and bookmarks on each item. Group items into projects when you are ready, run chat or analysis over what you collected, and optionally sign in with Google to sync your library, projects, settings, and Wire across all your devices. No YouTube login is needed. Send a copy of selected tabs, share a read-only view, or work together on a separate copy. Open a YouTube video to discover public research and polls. Windows and Linux 1.6.1 check for updates separately, so releases for other platforms no longer interrupt desktop updates.",
       "features": [
         "Unified full-text Deep Search & local semantic retrieval across transcripts, notes, bookmarks, AI analyses, chats, and comments",
         "Claims tab & Project Consensus/Contradiction Matrix with clickable citations and grounded web verification",
@@ -148,7 +148,7 @@
         "Real-time streaming AI chat/actions with token telemetry, plus video bookmark keyframe stills",
         "RSS, YouTube Channel & Playlist Wire (including Private YouTube playlists via RykerSoft Pro), offline PDF/EPUB/Markdown/Local Video import, browser extension, and Markdown Vault (.zip) export",
         "Sync your library, projects, Wire, and settings with Google, send to a CrossPoint reader, and listen in the background on Android",
-        "Android sharing with per-tab access, public YouTube research and polls, and highlighted claim and verdict playback"
+        "Sharing with per-tab access, public YouTube research and polls, and highlighted claim and verdict playback"
       ],
       "pro": "Signing in with your Google account enables cross-device Cloud Sync, live session sharing, and RykerSoft Pro access for Story Engine text-to-speech, ScribeHouse/Groq transcription, private YouTube playlists in the Wire, AI chat, and AI actions (or use your own keys).",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/informant.png",
