@@ -134,6 +134,96 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // INFORMANT v2. Unlisted links, immutable ownership, permanent revocation.
+    // Private tabs are never uploaded. Legacy links keep their original contract.
+    match /informantRooms/{roomId} {
+      function roomPath() {
+        return /databases/$(database)/documents/informantRooms/$(roomId);
+      }
+      allow get: if isGoogleSession() && resource.data.active;
+      allow create: if isGoogleSession() && roomId.matches('r2_[0-9a-f]{32}')
+        && request.resource.data.keys().hasOnly(['owner', 'mode', 'active', 'title'])
+        && request.resource.data.owner == request.auth.uid && request.resource.data.active == true
+        && request.resource.data.mode in ['follow', 'together']
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200;
+      allow update: if isGoogleSession() && resource.data.owner == request.auth.uid
+        && resource.data.active && request.resource.data.active == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
+
+      match /tabs/{tabId} {
+        function validTab(room) {
+          let t = request.resource.data;
+          return room.active && t.keys().hasOnly(['label', 'body', 'access', 'revision'])
+            && t.label is string && t.label.size() <= 200
+            && t.body is string && t.body.size() <= 800000
+            && (t.access == 'view' || (room.mode == 'together' && t.access == 'edit'));
+        }
+        function mayEdit(room) {
+          return room.owner == request.auth.uid || (room.mode == 'together'
+            && resource.data.access == 'edit'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['body','revision']));
+        }
+        allow read: if isGoogleSession() && get(roomPath()).data.active;
+        allow create: if isGoogleSession() && validTab(getAfter(roomPath()).data)
+          && getAfter(roomPath()).data.owner == request.auth.uid && request.resource.data.revision == 1;
+        allow update: if isGoogleSession() && validTab(get(roomPath()).data)
+          && request.resource.data.revision == resource.data.revision + 1 && mayEdit(get(roomPath()).data);
+        allow delete: if isGoogleSession() && get(roomPath()).data.owner == request.auth.uid;
+      }
+    }
+
+    // Public research is scoped to a canonical YouTube ID. No user library reads.
+    match /informantResearch/{videoId} {
+      function researcher() {
+        return isGoogleSession() && videoId.matches('[a-zA-Z0-9_-]{11}');
+      }
+      match /posts/{postId} {
+        allow read: if researcher();
+        allow create: if researcher() && request.resource.data.owner == request.auth.uid
+          && request.resource.data.keys().hasOnly(['owner', 'label', 'body'])
+          && request.resource.data.label is string && request.resource.data.label.size() <= 200
+          && request.resource.data.body is string && request.resource.data.body.size() > 0
+          && request.resource.data.body.size() <= 800000;
+        allow delete: if researcher() && resource.data.owner == request.auth.uid;
+      }
+      match /polls/{pollId} {
+        function pollPath() {
+          return /databases/$(database)/documents/informantResearch/$(videoId)/polls/$(pollId);
+        }
+        function validOption(text) {
+          return text is string && text.size() > 0 && text.size() <= 160;
+        }
+        function newPoll(p) {
+          return p.keys().hasOnly(['owner','question','options','counts'])
+            && p.owner == request.auth.uid && p.question is string
+            && p.question.size() > 0 && p.question.size() <= 500
+            && p.options is list && p.options.size() >= 2 && p.options.size() <= 4
+            && validOption(p.options[0]) && validOption(p.options[1])
+            && (p.options.size() < 3 || validOption(p.options[2]))
+            && (p.options.size() < 4 || validOption(p.options[3]))
+            && p.counts == {'0':0, '1':0, '2':0, '3':0};
+        }
+        function castVote() {
+          let path = /databases/$(database)/documents/informantResearch/$(videoId)/polls/$(pollId)/votes/$(request.auth.uid);
+          let choice = getAfter(path).data.choice;
+          return !exists(path) && choice in ['0','1','2','3']
+            && int(choice) < resource.data.options.size()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['counts'])
+            && request.resource.data.counts.diff(resource.data.counts).affectedKeys().hasOnly([choice])
+            && request.resource.data.counts[choice] == resource.data.counts[choice] + 1;
+        }
+        allow read: if researcher();
+        allow create: if researcher() && newPoll(request.resource.data);
+        allow update: if researcher() && castVote();
+        match /votes/{uid} {
+          allow get: if researcher() && isOwner(uid);
+          allow create: if researcher() && isOwner(uid)
+            && request.resource.data.keys().hasOnly(['choice'])
+            && getAfter(pollPath()).data.counts != get(pollPath()).data.counts;
+        }
+      }
+    }
+
     // Live collaborative INFORMANT sessions (capability-link access for Google-signed-in users)
     match /informantShares/{shareId} {
       allow get: if isGoogleSession();

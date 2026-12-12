@@ -282,3 +282,78 @@ test("personal INFORMANT cloud sync is strictly owner-scoped and requires Google
     await assertSucceeds(deleteDoc(doc(ownerDb, ...segments)));
   }
 });
+
+test("INFORMANT links enforce tab scope, revisions, ownership and permanent revocation", async () => {
+  const { collection, getDocs, writeBatch } = await import("firebase/firestore");
+  const owner = testEnvironment.authenticatedContext(USER_ID, GOOGLE).firestore();
+  const guest = testEnvironment.authenticatedContext(OTHER_USER_ID, GOOGLE).firestore();
+  const anon = testEnvironment.unauthenticatedContext().firestore();
+  const password = testEnvironment.authenticatedContext("password").firestore();
+  const path = "informantRooms/r2_" + "a".repeat(32);
+  const tab = path + "/tabs/a";
+  const room = { owner: USER_ID, mode: "together", active: true, title: "Test" };
+  const data = { label: "Notes", body: "test", access: "view", revision: 1 };
+  await assertFails(setDoc(doc(guest, path), room));
+  const batch = writeBatch(owner);
+  batch.set(doc(owner, path), room);
+  batch.set(doc(owner, tab), data);
+  await assertSucceeds(batch.commit());
+  await assertFails(getDoc(doc(anon, tab)));
+  await assertFails(getDoc(doc(password, path)));
+  await assertFails(getDocs(collection(guest, "informantRooms")));
+  await assertSucceeds(getDocs(collection(guest, path + "/tabs")));
+  await assertFails(setDoc(doc(guest, tab + "2"), data));
+  await assertFails(updateDoc(doc(guest, tab), { body: "mine", revision: 2 }));
+  await assertFails(updateDoc(doc(guest, tab), { access: "edit", revision: 2 }));
+  await assertSucceeds(updateDoc(doc(owner, tab), { access: "edit", revision: 2 }));
+  await assertSucceeds(updateDoc(doc(guest, tab), { body: "shared", revision: 3 }));
+  await assertFails(updateDoc(doc(guest, tab), { body: "stale", revision: 3 }));
+  await assertFails(updateDoc(doc(guest, tab), { access: "view", revision: 4 }));
+  await assertFails(deleteDoc(doc(guest, tab)));
+  await assertFails(updateDoc(doc(guest, path), { owner: OTHER_USER_ID }));
+  await assertSucceeds(updateDoc(doc(owner, path), { active: false }));
+  await assertFails(getDoc(doc(guest, tab)));
+  await assertFails(updateDoc(doc(guest, tab), { body: "late", revision: 4 }));
+  await assertFails(setDoc(doc(owner, path), room));
+  const follow = path.replace("r2_a", "r2_b");
+  await assertSucceeds(setDoc(doc(owner, follow), { ...room, mode: "follow" }));
+  await assertFails(setDoc(doc(owner, follow + "/tabs/a"), { ...data, access: "edit" }));
+  await assertSucceeds(setDoc(doc(owner, follow + "/tabs/a"), data));
+  await assertSucceeds(deleteDoc(doc(owner, follow + "/tabs/a")));
+});
+
+test("INFORMANT public research has author control and one private ballot per account", async () => {
+  const { writeBatch, increment } = await import("firebase/firestore");
+  const owner = testEnvironment.authenticatedContext(USER_ID, GOOGLE).firestore();
+  const guest = testEnvironment.authenticatedContext(OTHER_USER_ID, GOOGLE).firestore();
+  const base = "informantResearch/a-b_c012345/";
+  const post = base + "posts/test";
+  const poll = base + "polls/test";
+  const data = { owner: USER_ID, label: "Summary", body: "test" };
+  await assertFails(setDoc(doc(guest, post), data));
+  await assertSucceeds(setDoc(doc(owner, post), data));
+  await assertSucceeds(getDoc(doc(guest, post)));
+  await assertFails(getDoc(doc(testEnvironment.unauthenticatedContext().firestore(), post)));
+  await assertFails(deleteDoc(doc(guest, post)));
+  await assertSucceeds(deleteDoc(doc(owner, post)));
+  const zero = { "0": 0, "1": 0, "2": 0, "3": 0 };
+  const payload = { owner: USER_ID, question: "True?", options: ["Yes","No"], counts: zero };
+  await assertFails(setDoc(doc(owner, poll), { ...payload, counts: { ...zero, "0": 5 } }));
+  await assertSucceeds(setDoc(doc(owner, poll), payload));
+  const ballot = poll + "/votes/" + OTHER_USER_ID;
+  const vote = (choice, amount = 1) => {
+    const batch = writeBatch(guest);
+    batch.set(doc(guest, ballot), { choice });
+    batch.update(doc(guest, poll), { ["counts." + choice]: increment(amount) });
+    return batch.commit();
+  };
+  await assertFails(setDoc(doc(guest, ballot), { choice: "0" }));
+  await assertFails(updateDoc(doc(guest, poll), { "counts.0": 1 }));
+  await assertFails(vote("2"));
+  await assertFails(vote("0", 2));
+  await assertSucceeds(vote("1"));
+  await assertFails(vote("0"));
+  await assertFails(getDoc(doc(owner, ballot)));
+  await assertSucceeds(getDoc(doc(guest, ballot)));
+  await assertFails(deleteDoc(doc(guest, ballot)));
+});
