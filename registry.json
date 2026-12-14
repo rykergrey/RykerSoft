@@ -397,12 +397,12 @@
     {
       "packageName": "com.rykersoft.freeballing",
       "name": "FreeBall.ing",
-      "latestVersionCode": 48,
-      "latestVersionName": "2.0.1",
-      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/freeballing-v2.0.1/freeballing-v2.0.1-android.apk",
-      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/freeballing-v2.0.1/freeballing-v2.0.1-windows-x86_64.exe",
+      "latestVersionCode": 49,
+      "latestVersionName": "2.0.2",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/freeballing-v2.0.2/freeballing-v2.0.2-android.apk",
+      "exeUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/freeballing-v2.0.2/freeballing-v2.0.2-windows-x86_64.exe",
       "icon": "android",
-      "changelog": "Redesigned mobile portrait screens (Results, Pause, Handoff, Draft, Party Setup, Cabinet, and Manual) with live full-stage board backdrops, thumb-sized controls, zero scrollbars, and a Watch mode on Results | Unlimited pass-and-play Couch Arcade multiplayer with an open discovery loop and Player 1 turn-order lock-in | Sealed multiplayer scores during play, Pause, and Handoff until the final podium reveal | Trajectory guide now reveals only while your finger or fire input is held down on the board",
+      "changelog": "Smoother multi-ball gameplay on dense Scale 2, Scale 3, and Mini Pegs boards | Faster GPU-instanced rendering for small pegs, shadows, ball trails, and impact sparks | Cleaner, sharper visuals across all boards with CRT and glitch scanline artifacts removed",
       "screenshots": [
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/freeballing/v2.0.0/play-01-sandstorm.png",
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/freeballing/v2.0.0/play-02-moire.png",
@@ -415,9 +415,9 @@
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/freeballing/v2.0.0/phone-02-aim.png"
       ],
       "isGame": true,
-      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/freeballing-v2.0.1/freeballing-v2.0.1-linux-x86_64.AppImage",
-      "apkSha256": "6a5e14fdd9e0f00064b311d3a961b7378247712e331480309125faa6b2cec886",
-      "exeSha256": "249a8da21e736abde830f45698a68c686cae84171ac88c1928b7c7ffd51d3a81",
+      "linuxUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/freeballing-v2.0.2/freeballing-v2.0.2-linux-x86_64.AppImage",
+      "apkSha256": "52aa8e6ecf1296301a94bfc67a698a6cca067593cb30d23fb13322cdafe0f726",
+      "exeSha256": "b52bbfc60ca554bc88511b4d2a308330344e8eb1b73daa1212e529387a6b4b93",
       "id": "freeballing",
       "tagline": "A 90s glowing-paper physics arcade puzzler with 16 kinetic machines, World Scale tiers, and couch multiplayer.",
       "description": "FreeBall.ing 2.0 is a tactile 90s glowing-paper physics arcade game built around 16 kinetic peg machines and three camera World Scale tiers, from five-chute classics to nine-chute sand-art cascades. Glide the top launcher across the rail, reveal the glowing trajectory guide on touch or hold, and ride emergent musical melodies as balls bounce into multiplier gutters.\n\nPlay solo across Tour, four-stage Encore roguelite runs, Daily Drop, and unlimited Zen Jam, or pass the device around any group for unlimited Couch Arcade multiplayer in Shared Board and Full Rounds modes with sealed scores until the final podium. The complete Classic experience, community boards, online rankings, and desktop level editor remain one tap away.",
@@ -432,8 +432,8 @@
       "pro": "",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/freeballing.png",
       "releasedAt": "2026-12-13",
-      "updatesHistory": "## 2.0.1 · 2026-12-13\n- Redesigned mobile portrait screens (Results, Pause, Handoff, Draft, Party Setup, Cabinet, and Manual) with live full-stage board backdrops, thumb-sized controls, zero scrollbars, and a Watch mode on Results\n- Unlimited pass-and-play Couch Arcade multiplayer with an open discovery loop and Player 1 turn-order lock-in\n- Sealed multiplayer scores during play, Pause, and Handoff until the final podium reveal\n- Trajectory guide now reveals only while your finger or fire input is held down on the board\n\n## 2.0.0 · 2026-12-11\n- 16 handcrafted machines: 11 remastered Classic boards plus 5 new kinetic and optical-illusion originals\n- Three World Scale camera tiers (5, 7 and 9 chutes) plus a Mini Pegs toggle\n- Smooth launcher aiming with a glowing trajectory curve, contact ring and rebound guide\n- Eight animated 90s cut-paper stage themes and beat-reactive playfield backdrops\n- 1P–4P Couch Arcade multiplayer with Shared Board and Full Rounds modes, player tags and podium replays\n- Tour, 4-stage Encore roguelite runs, Daily Drop, Zen Jam, Best Shot replays, Last Ball zoom and six unlockable ball finishes\n- Classic portal keeps community boards, online rankings and the desktop level editor one tap away\n\n## 1.0.30 · 2026-10-16\n- The Linux version is up to date\n- Android has separate Home, Community, More and Profile screens\n- Real board thumbnails while you browse\n- A paper arcade look: square controls, raised shadows and each board's rail colour\n- High-score entry is three initials, with smoother letter scrolling\n\n## 1.0.29 · 2026-09-09\n- Pause freezes the board and keeps your shot\n- Untimed practice and keyboard aiming\n- Favourites, recent boards, search and sorting\n- Sound, motion and text-size settings shared between Home and Pause\n- Linux builds",
-      "linuxSha256": "250cd6494e7b3f918d329553b2bf5e0149ea6dc78d0eff0f0112cc73402b2d6f"
+      "updatesHistory": "## 2.0.2 · 2026-12-13\n- Smoother multi-ball gameplay on dense Scale 2, Scale 3, and Mini Pegs boards\n- Faster GPU-instanced rendering for small pegs, shadows, ball trails, and impact sparks\n- Cleaner, sharper visuals across all boards with CRT and glitch scanline artifacts removed\n\n## 2.0.1 · 2026-12-13\n- Redesigned mobile portrait screens (Results, Pause, Handoff, Draft, Party Setup, Cabinet, and Manual) with live full-stage board backdrops, thumb-sized controls, zero scrollbars, and a Watch mode on Results\n- Unlimited pass-and-play Couch Arcade multiplayer with an open discovery loop and Player 1 turn-order lock-in\n- Sealed multiplayer scores during play, Pause, and Handoff until the final podium reveal\n- Trajectory guide now reveals only while your finger or fire input is held down on the board\n\n## 2.0.0 · 2026-12-11\n- 16 handcrafted machines: 11 remastered Classic boards plus 5 new kinetic and optical-illusion originals\n- Three World Scale camera tiers (5, 7 and 9 chutes) plus a Mini Pegs toggle\n- Smooth launcher aiming with a glowing trajectory curve, contact ring and rebound guide\n- Eight animated 90s cut-paper stage themes and beat-reactive playfield backdrops\n- 1P–4P Couch Arcade multiplayer with Shared Board and Full Rounds modes, player tags and podium replays\n- Tour, 4-stage Encore roguelite runs, Daily Drop, Zen Jam, Best Shot replays, Last Ball zoom and six unlockable ball finishes\n- Classic portal keeps community boards, online rankings and the desktop level editor one tap away\n\n## 1.0.30 · 2026-10-16\n- The Linux version is up to date\n- Android has separate Home, Community, More and Profile screens\n- Real board thumbnails while you browse\n- A paper arcade look: square controls, raised shadows and each board's rail colour\n- High-score entry is three initials, with smoother letter scrolling\n\n## 1.0.29 · 2026-09-09\n- Pause freezes the board and keeps your shot\n- Untimed practice and keyboard aiming\n- Favourites, recent boards, search and sorting\n- Sound, motion and text-size settings shared between Home and Pause\n- Linux builds",
+      "linuxSha256": "6aba7ea9f2bc2df9e7e70a2820eede7ed8eb75a4d07e58b7895eb6a662cdd1d0"
     },
     {
       "packageName": "com.superstorycraft.ing",
