@@ -8,6 +8,14 @@ For a request to deploy, publish, onboard, or update an app in RykerSoft, use [t
 
 The skill's version-controlled source is here; a discoverable copy is installed at `~/.codex/skills/rykersoft-deploy`. Keep both copies in sync when deliberately updating the workflow. Recheck current code and live release metadata rather than copying old version numbers.
 
+## In-app updates
+
+Include a built-in update path from the first release of each installable app and port. Use the
+[app update contract](skills/rykersoft-deploy/references/app-updates.md) and the accompanying Android
+and Electron examples. Check the proposed catalog with the [feed check](skills/rykersoft-deploy/scripts/check-update-feed.cjs).
+Verify each platform separately and preserve working installer flows. Keep the app's AGENTS.md and release
+checklist in sync with its update method and signing identity.
+
 ## Repository map
 
 - `registry.json`: live catalog fetched from this repository's `main`; update only the intended entries in the complete list.

@@ -19,6 +19,8 @@ Read [the deployment contract and procedure](references/deployment.md) for a dep
 
 ## Required release invariants
 
+For new apps, ports and binary releases, verify [in-app updates](references/app-updates.md) on every shipped platform. Include the updater from the first build, keep working feeds intact and flag any unsupported formats. Record platform-specific versions for independent desktop releases.
+
 1. Preserve the existing Android application ID and trusted signing identity. Inspect the built APK; a task named `assembleRelease` does not prove production signing. An Android update requires a strictly greater integer `versionCode`; the registry's version code/name must match that APK.
 2. Use the source project's actual native, Capacitor, Flutter, or desktop build process. Run relevant checks and reuse established build/signature helpers. Do not infer signing secrets or switch to a debug key when credentials are missing.
 3. Publish versioned artifacts and app documentation before activating the catalog. Confirm direct, anonymous HTTPS downloads with redirects; an authenticated `gh` lookup is not proof that the hub can download them. Compare the downloaded APK's hash and signature with the verified local artifact.
