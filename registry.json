@@ -159,12 +159,12 @@
     {
       "packageName": "com.rykersoft.rush",
       "name": "Rush",
-      "description": "Rush is an unofficial fan companion to the band. Browse the discography with artwork, liner notes and credits, read the lyrics, follow the studio timeline and the band's history, and keep your own collection of pinned albums, rated songs, saved lyric quotes and notes. The catalog is bundled with the app, so it works offline.",
-      "latestVersionCode": 4,
-      "latestVersionName": "1.0.3",
-      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/rush-v1.0.3/app-release.apk",
+      "description": "Rush is an unofficial fan companion with 38 releases and 26 tours to explore offline. Search for a lyric, jump to the passage and compare the studio recording with live performances. Browse cover art, credits and liner notes, or look up a concert by date, city or venue.\n\nKeep a private concert journal, catalog the records you own and build a dream setlist from your preferred recordings. Customize Home to return to a song, discover a deep cut or try the daily trivia challenge. No account is required.",
+      "latestVersionCode": 5,
+      "latestVersionName": "1.1.0",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/rush-v1.1.0/app-release.apk",
       "icon": "android",
-      "changelog": "Open App updates in Home, above Featured to check for a new version and review the release notes. | On Android, the app verifies the download before asking you to confirm installation. | You can turn off automatic startup checks and still check manually.",
+      "changelog": "Find a lyric, jump to the matching line and compare recordings of the same song. | Adjust the reader, save colored quotes and follow a local recording with a matching LRC file. | Explore 26 tours, find shows by city or venue and keep a private concert journal. | Build and share a dream setlist, catalog your records and browse the artwork gallery. | Customize Home, pick up where you left off and try the daily trivia challenge. | Preview collection backups before importing and recover the previous collection after replacing it.",
       "screenshots": [
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/rush/01-home.jpg",
         "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/rush/02-home-spotlight.jpg",
@@ -177,20 +177,21 @@
       ],
       "isGame": false,
       "id": "rush",
-      "tagline": "An unofficial companion to Rush: albums, lyrics, history and your own collection.",
+      "tagline": "Explore Rush albums, lyrics and live shows in an unofficial offline companion.",
       "features": [
-        "Discography by decade, with studio, live and solo filters",
-        "Album pages with tracks, videos, credits, liner notes and awards",
-        "Lyrics for every song, searchable by title or by line",
-        "Pin, rate and annotate albums and songs, and save lyric excerpts",
-        "Random Song and Random Video",
-        "Export and import your collection"
+        "Search 38 releases by song, lyric, contributor or private note",
+        "Compare recordings and save your preferred version",
+        "Read lyrics with adjustable type, colored quotes and optional timed scrolling",
+        "Explore 26 tours and save memories from shows you attended",
+        "Build and share setlists with two sets, an encore and running times",
+        "Browse album artwork and catalog the records you own or want",
+        "Back up your collection and preview imports before restoring"
       ],
       "pro": "",
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/rush.png",
       "releasedAt": "2026-12-15",
-      "updatesHistory": "## 1.0.3 · 2026-12-15\n- Open App updates in Home, above Featured to check for a new version and review the release notes.\n- On Android, the app verifies the download before asking you to confirm installation.\n- You can turn off automatic startup checks and still check manually.\n\n## 1.0.2 · 2026-07-24\n- Import a saved collection and choose to merge it with yours or replace it\n\n## 1.0.1 · 2026-07-23\n- A larger offline catalog\n- Improved album, song, video, timeline and band pages",
-      "apkSha256": "e584652af86861739915010569e46a808479b6af23d393629bf874ff9afe8404"
+      "updatesHistory": "## 1.1.0 · 2026-12-15\n- Find a lyric, jump to the matching line and compare recordings of the same song.\n- Adjust the reader, save colored quotes and follow a local recording with a matching LRC file.\n- Explore 26 tours, find shows by city or venue and keep a private concert journal.\n- Build and share a dream setlist, catalog your records and browse the artwork gallery.\n- Customize Home, pick up where you left off and try the daily trivia challenge.\n- Preview collection backups before importing and recover the previous collection after replacing it.\n\n## 1.0.3 · 2026-12-15\n- Open App updates in Home, above Featured to check for a new version and review the release notes.\n- On Android, the app verifies the download before asking you to confirm installation.\n- You can turn off automatic startup checks and still check manually.\n\n## 1.0.2 · 2026-07-24\n- Import a saved collection and choose to merge it with yours or replace it\n\n## 1.0.1 · 2026-07-23\n- A larger offline catalog\n- Improved album, song, video, timeline and band pages",
+      "apkSha256": "a78ec32835e2ceeffd52852dbdc63ff4a5d6f12450404dcf84a17c957f69e705"
     },
     {
       "packageName": "com.rykersoft.synthing",
