@@ -874,6 +874,40 @@
       "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/ghostrider.png",
       "releasedAt": "2026-12-06",
       "updatesHistory": "## 2.2.0 · 2026-12-06\n- Added in-app self-updater inside Settings and Server Setup (checks RykerSoft and host PC with SHA-256 verification).\n- Added RykerSoft Pro Access account gating for GhostRider logins.\n- Enabled full multi-touch WebView passthrough for Director Cam simultaneous controls.\n- Added native Android USB-OTG DJI controller bridge for Director Drone Cam.\n"
+    },
+    {
+      "id": "relay",
+      "packageName": "com.rykersoft.relay",
+      "name": "Relay",
+      "latestVersionCode": 25,
+      "latestVersionName": "2.5.0",
+      "apkUrl": "https://github.com/rykergrey/RykerSoft-APKs/releases/download/relay-v2.5.0/app-release.apk",
+      "apkSha256": "7172b898f1ca2b52d8f63ad8e7b122fa8187811203e63f3cab97f2845ef54483",
+      "icon": "android",
+      "iconUrl": "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/icons/relay.png",
+      "isGame": false,
+      "tagline": "One floating voice button over any app: tap to speak, slide to route, tap to send.",
+      "description": "Relay is a movable one-handed microphone and action switcher for Android. Tap its floating button to start recording over any app, pull inward from the edge to choose an app or cascading shortcut mid-recording, and tap again to transcribe and send without leaving what you are doing.\n\nOn-device Vosk transcription is built in and free without an account. Sign in with Google for RykerSoft Pro to unlock cloud transcription via ScribeHouse and optional Groq Whisper fallback.",
+      "features": [
+        "Movable floating edge button or courier over any app (18 customizable faces)",
+        "Quick lists cascading menu: pull inward for apps, farther for shortcuts and folders, even mid-recording",
+        "Free offline English transcription built in with on-device Vosk (no account needed)",
+        "Guided 3-step Playground with interactive previews, safe real-menu practice, and one-tap setup",
+        "Safe Action Tester, multi-page Dial organizer, custom Search URLs, and saved transcript recovery",
+        "Signed companion handoffs for Index Assistant, Hyperscribe Mobile, Better Tracking, and SuperThinking",
+        "Verified in-app updates under Settings -> App updates with a startup check toggle"
+      ],
+      "pro": "RykerSoft Pro unlocks API-based cloud transcription (ScribeHouse and optional Groq Whisper fallback) for your Google-signed-in RykerSoft account using keys configured in the RykerSoft app. On-device Vosk transcription and all local gestures remain free.",
+      "changelog": "First public RykerSoft release with Google Sign-In and RykerSoft Pro cloud transcription (ScribeHouse & optional Groq fallback). | On-device Vosk transcription, floating controls, Quick lists, and Workshop remain free without an account. | Includes redesigned 3-step visual onboarding, multi-page Dial, safe Action Tester, and verified in-app updates.",
+      "updatesHistory": "## 2.5.0 · 2026-12-21\n- RykerSoft Pro & Google Sign-In: sign in with Google in Settings -> RykerSoft Pro (or during onboarding) to unlock cloud transcription (ScribeHouse and optional Groq Whisper fallback) with credentials managed in the RykerSoft app.\n- Free offline mode: built-in on-device Vosk transcription, floating controls, Quick lists, Dial pages, Workshop customization, Presets, and companion routing work without an account.\n- Redesigned 3-step Playground with interactive Record, Switch, and Move & Hold previews, real-menu practice, and one-tap button setup.\n- Multi-page Dial organizer, drag-and-drop pin reordering, safe Action Tester, and verified in-app updates.",
+      "releasedAt": "2026-12-21",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/relay/01-onboarding-switch.png",
+        "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/relay/02-dial.png",
+        "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/relay/03-actions.png",
+        "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/relay/04-setup.png",
+        "https://raw.githubusercontent.com/rykergrey/RykerSoft/main/screenshots/relay/05-settings-pro.png"
+      ]
     }
   ]
 }
