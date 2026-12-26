@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -82,6 +84,22 @@ class HubScreensTest {
             state = state, search = "", onSearchChange = {}, onOpen = { onOpen(it.packageName) }, onInstall = { onInstall(it.packageName) },
             onLaunch = { onLaunch(it.packageName) }, onKind = {}, onPlatform = onPlatform, onSort = {}, onSync = {}, onSettings = {}, onCancelInstall = {}
         )
+    }
+
+    @Test
+    fun catalogReversesImmediatelyAndStaysPartiallyOpenOnRelease() {
+        val apps = List(40) { testApp("App $it", packageName = "example.app$it") }
+        rule.setContent { Frame { Catalog(MainUiState(apps = apps)) } }
+        val list = rule.onNodeWithTag("apps_lazy_column")
+        fun top() = list.fetchSemanticsNode().boundsInRoot.top
+        val initial = top()
+        list.performTouchInput { down(center); moveBy(Offset(0f, -120f)) }
+        val partial = top()
+        assertTrue(partial < initial)
+        list.performTouchInput { moveBy(Offset(0f, 8f)) }
+        assertEquals(partial + 8f, top(), 1f)
+        list.performTouchInput { moveBy(Offset(0f, -4f)); advanceEventTime(300); up() }
+        assertEquals(partial + 4f, top(), 1f)
     }
 
     @Test

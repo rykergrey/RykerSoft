@@ -1,5 +1,7 @@
 package com.rykersoft.appmanager.ui
 
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -93,9 +95,11 @@ fun AppDetailScreen(
     val busyElsewhere = downloadingPackage != null && !downloading
     val tabs = AppDetailTab.entries.filter { it != AppDetailTab.SPECS || app.specs.isNotBlank() }
 
+    val scroll = rememberScrollState()
+    val header = remember(scroll, app.packageName, tab) { ScrollHeader(scroll) }
     Column(modifier = modifier.fillMaxSize().testTag("app_detail_${app.packageName}")) {
         Row(
-            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Hub.D.gutter - Hub.D.gapSm),
+            modifier = Modifier.fillMaxWidth().statusBarsPadding().then(header.modifier()).padding(horizontal = Hub.D.gutter - Hub.D.gapSm),
             verticalAlignment = Alignment.CenterVertically
         ) {
             HubIconButton(Icons.AutoMirrored.Filled.ArrowBack, "Back to the catalog", onBack, testTag = "detail_back_button")
@@ -103,7 +107,7 @@ fun AppDetailScreen(
         }
 
         Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Hub.D.gutter).padding(bottom = Hub.D.gapLg),
+            modifier = Modifier.weight(1f).nestedScroll(header).verticalScroll(scroll).padding(horizontal = Hub.D.gutter).padding(bottom = Hub.D.gapLg),
             verticalArrangement = Arrangement.spacedBy(Hub.D.gap + Hub.D.gapSm)
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(Hub.D.gap + Hub.D.gapSm), verticalAlignment = Alignment.CenterVertically) {

@@ -93,3 +93,7 @@ flat colour field, a bold geometric mark and the hard offset shadow. Apps that s
   five-part count strip and the web row captured at 1440 px and 390 px (2026-11-14).
 - Android: 32 JVM tests pass; the three screens were rendered with Robolectric at Pixel 8 size, including font scale
   1.3. Not yet checked on a physical phone.
+
+## Android page headers
+
+The catalog header and filters, settings title and detail navigation follow the list by exactly its vertical travel in both directions. Leave them where the gesture or fling ends. Keep system insets, active install prompts and the bottom dock in place.

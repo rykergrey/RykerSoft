@@ -1,5 +1,7 @@
 package com.rykersoft.appmanager.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -131,10 +133,12 @@ fun CatalogScreen(
     }
     val updates = remember(state.apps) { state.apps.count { it.isOutdated } }
 
+    val scroll = rememberLazyListState()
+    val header = remember(scroll, kind, search, state.platform, state.sortOption, sections.isEmpty()) { ScrollHeader(scroll) }
     Column(modifier = modifier.fillMaxSize().testTag("app_dashboard_scaffold")) {
         // State at the top: what the catalog holds and whether it is being checked right now.
         Column(
-            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Hub.D.gutter),
+            modifier = Modifier.fillMaxWidth().statusBarsPadding().then(header.modifier()).padding(horizontal = Hub.D.gutter),
             verticalArrangement = Arrangement.spacedBy(Hub.D.gap)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Hub.D.gap)) {
@@ -160,9 +164,6 @@ fun CatalogScreen(
                     HubIconButton(Icons.Default.Refresh, "Check for updates", onSync, testTag = "sync_action_button")
                 }
             }
-            if (state.installSessionActive) {
-                InstallBanner(state.installStatusMessage ?: "Waiting for you to confirm the install…", onCancelInstall)
-            }
             Segmented(
                 options = listOf(
                     FilterType.ALL to "All ${inScope.size}",
@@ -175,8 +176,14 @@ fun CatalogScreen(
             )
         }
 
+        if (state.installSessionActive) {
+            Box(Modifier.padding(horizontal = Hub.D.gutter)) {
+                InstallBanner(state.installStatusMessage ?: "Waiting for you to confirm the install…", onCancelInstall)
+            }
+        }
         LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxWidth().testTag("apps_lazy_column"),
+            state = scroll,
+            modifier = Modifier.weight(1f).nestedScroll(header).fillMaxWidth().testTag("apps_lazy_column"),
             contentPadding = PaddingValues(start = Hub.D.gutter, end = Hub.D.gutter, top = Hub.D.gap, bottom = Hub.D.gapLg)
         ) {
             if (sections.isEmpty()) {

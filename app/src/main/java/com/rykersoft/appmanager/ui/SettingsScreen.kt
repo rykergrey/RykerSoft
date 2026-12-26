@@ -1,5 +1,6 @@
 package com.rykersoft.appmanager.ui
 
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -84,9 +85,11 @@ fun SettingsScreen(
     var showAdd by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
 
+    val scroll = rememberScrollState()
+    val header = remember(scroll) { ScrollHeader(scroll) }
     Column(modifier = modifier.fillMaxSize()) {
         Row(
-            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Hub.D.gutter - Hub.D.gapSm),
+            modifier = Modifier.fillMaxWidth().statusBarsPadding().then(header.modifier()).padding(horizontal = Hub.D.gutter - Hub.D.gapSm),
             verticalAlignment = Alignment.CenterVertically
         ) {
             HubIconButton(Icons.AutoMirrored.Filled.ArrowBack, "Back to the catalog", onBack, testTag = "settings_back_button")
@@ -95,7 +98,7 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState())
+                .nestedScroll(header).verticalScroll(scroll)
                 .imePadding()
                 .navigationBarsPadding()
                 .padding(horizontal = Hub.D.gutter)

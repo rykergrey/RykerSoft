@@ -367,7 +367,7 @@ class EntitlementRepository(private val context: Context) {
         val manifests = listOf(
             Triple("com.rykersoft.hyperscribemobile", "Hyperscribe Mobile", HYPERSCRIBE_CREDENTIAL_FIELDS),
             Triple("com.rykersoft.hyperscribedesktop", "Hyperscribe Desktop", HYPERSCRIBE_CREDENTIAL_FIELDS),
-            Triple("com.rykersoft.indexassistant", "Index Assistant", INDEX_ASSISTANT_CREDENTIAL_FIELDS)
+            Triple("com.rykersoft.indexassistant", "Operator", INDEX_ASSISTANT_CREDENTIAL_FIELDS)
         )
 
         for ((packageId, displayName, fields) in manifests) {

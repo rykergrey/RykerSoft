@@ -283,6 +283,36 @@ test("personal INFORMANT cloud sync is strictly owner-scoped and requires Google
   }
 });
 
+test("calendar real-time push collections are strictly owner-scoped and require Google sign-in", async () => {
+  const ownerDb = testEnvironment.authenticatedContext(USER_ID, GOOGLE).firestore();
+  const otherDb = testEnvironment.authenticatedContext(OTHER_USER_ID, GOOGLE).firestore();
+  const passwordDb = testEnvironment.authenticatedContext(USER_ID, {
+    firebase: { sign_in_provider: "password" },
+  }).firestore();
+  const anonymousDb = testEnvironment.unauthenticatedContext().firestore();
+
+  const paths = [
+    ["users", USER_ID, "calendarWatchChannels", "idx-chan-1"],
+    ["users", USER_ID, "calendarSyncSignals", "sig-1"],
+    ["users", USER_ID, "calendarPushDevices", "android-dev-1"],
+  ];
+
+  for (const segments of paths) {
+    await assertSucceeds(setDoc(doc(ownerDb, ...segments), { updatedAt: "2026-12-11T00:00:00Z", rev: 1 }));
+    await assertSucceeds(getDoc(doc(ownerDb, ...segments)));
+
+    await assertFails(getDoc(doc(otherDb, ...segments)));
+    await assertFails(setDoc(doc(otherDb, ...segments), { rev: 2 }));
+    await assertFails(deleteDoc(doc(otherDb, ...segments)));
+    await assertFails(getDoc(doc(passwordDb, ...segments)));
+    await assertFails(setDoc(doc(passwordDb, ...segments), { rev: 2 }));
+    await assertFails(getDoc(doc(anonymousDb, ...segments)));
+    await assertFails(setDoc(doc(anonymousDb, ...segments), { rev: 2 }));
+
+    await assertSucceeds(deleteDoc(doc(ownerDb, ...segments)));
+  }
+});
+
 test("INFORMANT links enforce tab scope, revisions, ownership and permanent revocation", async () => {
   const { collection, getDocs, writeBatch } = await import("firebase/firestore");
   const owner = testEnvironment.authenticatedContext(USER_ID, GOOGLE).firestore();

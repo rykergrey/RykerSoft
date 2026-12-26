@@ -98,6 +98,20 @@ service cloud.firestore {
       match /informantWire/{feedId} {
         allow read, write: if isGoogleSession() && isOwner(uid);
       }
+
+      // Calendar & To-Do two-way sync real-time push metadata (Index Assistant & Hyperscribe).
+      // Stores only channel token hashes, timestamp signals, and device FCM tokens — never Google OAuth tokens or event contents.
+      match /calendarWatchChannels/{channelId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+      }
+
+      match /calendarSyncSignals/{signalId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+      }
+
+      match /calendarPushDevices/{deviceId} {
+        allow read, write: if isGoogleSession() && isOwner(uid);
+      }
     }
 
     match /appCapabilities/{packageId} {
