@@ -200,12 +200,32 @@ export async function loadProApps(withKeys: boolean): Promise<ProApp[]> {
   const apps = await Promise.all(caps.map(async (d) => {
     let storedFields = parseStoredCredentialFields(d.get('credentialFields'));
     const requiredShared = SHARED_SPEECH_CAPABILITY_ADDITIONS[d.id];
-    if (isAdmin && requiredShared?.length) {
+    if (requiredShared?.length) {
       const existingNames = new Set(storedFields.map((f) => f.field));
       if (requiredShared.some((f) => !existingNames.has(f.field))) {
         const merged = mergeStoredCredentialFields(storedFields, requiredShared);
-        await setDoc(doc(db, 'appCapabilities', d.id), { credentialFields: merged, updatedAt: serverTimestamp() }, { merge: true });
         storedFields = merged;
+        if (isAdmin) {
+          const rawDisplayName = d.get('displayName');
+          const rawProviderModel = d.get('providerModel');
+          const rawSharedPkg = d.get('providerKeysPackage');
+          const payload: Record<string, unknown> = {
+            packageName: d.id,
+            displayName: (typeof rawDisplayName === 'string' && rawDisplayName.trim()) || legacyName(d.id),
+            proEnabled: true,
+            providerModel: (typeof rawProviderModel === 'string' && rawProviderModel.trim()) || 'trusted-family',
+            credentialFields: merged,
+            updatedAt: serverTimestamp(),
+          };
+          if (typeof rawSharedPkg === 'string' && rawSharedPkg.trim()) {
+            payload.providerKeysPackage = rawSharedPkg.trim();
+          }
+          try {
+            await setDoc(doc(db, 'appCapabilities', d.id), payload);
+          } catch (err) {
+            console.warn(`Could not sync appCapabilities/${d.id}`, err);
+          }
+        }
       }
     }
     const fields: CredentialField[] = storedFields.map(({ field, label, required }) => ({ field, label, required }));

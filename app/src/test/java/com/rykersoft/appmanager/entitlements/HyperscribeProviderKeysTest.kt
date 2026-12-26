@@ -73,4 +73,39 @@ class HyperscribeProviderKeysTest {
         assertEquals(AdminCredentialField("voicehouseConnection", "Story Engine code", "voicehouse", false), parsed[0])
         assertEquals(AdminCredentialField("customKey", "customKey", "customKey", true), parsed[1])
     }
+
+    @Test fun `shared speech capability payload only includes firestore-rule-allowed keys`() {
+        val merged = mergeCredentialFields(
+            listOf(AdminCredentialField("gemini", "Gemini", "gemini", required = false)),
+            SHARED_SPEECH_CAPABILITY_ADDITIONS.getValue("com.rykersoft.yoink")
+        )
+        val payload = buildSharedSpeechCapabilityPayload(
+            packageId = "com.rykersoft.yoink",
+            existingDisplayName = "  ",
+            existingProviderModel = null,
+            existingProviderKeysPackage = "  ",
+            mergedFields = merged,
+            updatedAt = "server-ts"
+        )
+
+        assertTrue(ALLOWED_APP_CAPABILITY_KEYS.containsAll(payload.keys))
+        assertEquals("com.rykersoft.yoink", payload["packageName"])
+        assertEquals(AiUnlockPackages.displayName("com.rykersoft.yoink"), payload["displayName"])
+        assertEquals(true, payload["proEnabled"])
+        assertEquals("trusted-family", payload["providerModel"])
+        assertFalse("blank providerKeysPackage should be omitted", payload.containsKey("providerKeysPackage"))
+
+        val withSharedPkg = buildSharedSpeechCapabilityPayload(
+            packageId = "com.rykersoft.yoink",
+            existingDisplayName = "Yoink",
+            existingProviderModel = "custom-model",
+            existingProviderKeysPackage = " com.rykersoft.shared ",
+            mergedFields = merged,
+            updatedAt = "server-ts"
+        )
+        assertTrue(ALLOWED_APP_CAPABILITY_KEYS.containsAll(withSharedPkg.keys))
+        assertEquals("Yoink", withSharedPkg["displayName"])
+        assertEquals("custom-model", withSharedPkg["providerModel"])
+        assertEquals("com.rykersoft.shared", withSharedPkg["providerKeysPackage"])
+    }
 }

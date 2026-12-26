@@ -9,6 +9,7 @@ import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.SetOptions
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -96,6 +97,38 @@ private fun AdminCredentialField.toFirestoreMap(): Map<String, Any> = mapOf(
     "provider" to provider,
     "required" to required
 )
+
+internal val ALLOWED_APP_CAPABILITY_KEYS: Set<String> = setOf(
+    "packageName",
+    "displayName",
+    "proEnabled",
+    "providerModel",
+    "credentialFields",
+    "providerKeysPackage",
+    "updatedAt"
+)
+
+internal fun buildSharedSpeechCapabilityPayload(
+    packageId: String,
+    existingDisplayName: String?,
+    existingProviderModel: String?,
+    existingProviderKeysPackage: String?,
+    mergedFields: List<AdminCredentialField>,
+    updatedAt: Any = FieldValue.serverTimestamp()
+): Map<String, Any> {
+    val payload = linkedMapOf<String, Any>(
+        "packageName" to packageId,
+        "displayName" to existingDisplayName?.trim().orEmpty().ifBlank { AiUnlockPackages.displayName(packageId) },
+        "proEnabled" to true,
+        "providerModel" to existingProviderModel?.trim().orEmpty().ifBlank { "trusted-family" },
+        "credentialFields" to mergedFields.map(AdminCredentialField::toFirestoreMap),
+        "updatedAt" to updatedAt
+    )
+    existingProviderKeysPackage?.trim()?.takeIf(String::isNotBlank)?.let { sharedPkg ->
+        payload["providerKeysPackage"] = sharedPkg
+    }
+    return payload
+}
 
 private const val ADMIN_EMAIL = "heavensounds@gmail.com"
 
@@ -312,7 +345,13 @@ class EntitlementRepository(private val context: Context) {
         val capabilityDocs = db.collection("appCapabilities").get().await().documents
         val apps = capabilityDocs.mapNotNull { document ->
             if (document.getBoolean("proEnabled") != true) return@mapNotNull null
-            val credentialFields = parseCredentialFields(document.get("credentialFields"))
+            val storedFields = parseCredentialFields(document.get("credentialFields"))
+            val requiredShared = SHARED_SPEECH_CAPABILITY_ADDITIONS[document.id]
+            val credentialFields = if (requiredShared.isNullOrEmpty()) {
+                storedFields
+            } else {
+                mergeCredentialFields(storedFields, requiredShared)
+            }
             val configured = db.collection("providerKeys").document(providerKeyPackage(document.id)).get().await()
                 .data.orEmpty()
                 .filterValues { it is String && it.isNotBlank() }
@@ -407,20 +446,24 @@ class EntitlementRepository(private val context: Context) {
         requireAdmin()
         val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
         for ((packageId, requiredFields) in SHARED_SPEECH_CAPABILITY_ADDITIONS) {
-            val ref = db.collection("appCapabilities").document(packageId)
-            val current = ref.get().await()
-            if (!current.exists() || current.getBoolean("proEnabled") != true) continue
-            val existingFields = parseCredentialFields(current.get("credentialFields"))
-            if (hasAllDeclaredFields(existingFields, requiredFields)) continue
-            val mergedFields = mergeCredentialFields(existingFields, requiredFields)
-                .map(AdminCredentialField::toFirestoreMap)
-            ref.set(
-                mapOf(
-                    "credentialFields" to mergedFields,
-                    "updatedAt" to FieldValue.serverTimestamp()
-                ),
-                SetOptions.merge()
-            ).await()
+            runCatching {
+                val ref = db.collection("appCapabilities").document(packageId)
+                val current = ref.get().await()
+                if (!current.exists() || current.getBoolean("proEnabled") != true) return@runCatching
+                val existingFields = parseCredentialFields(current.get("credentialFields"))
+                if (hasAllDeclaredFields(existingFields, requiredFields)) return@runCatching
+                val mergedFields = mergeCredentialFields(existingFields, requiredFields)
+                val payload = buildSharedSpeechCapabilityPayload(
+                    packageId = packageId,
+                    existingDisplayName = current.getString("displayName"),
+                    existingProviderModel = current.getString("providerModel"),
+                    existingProviderKeysPackage = current.getString("providerKeysPackage"),
+                    mergedFields = mergedFields
+                )
+                ref.set(payload).await()
+            }.onFailure { error ->
+                if (error is CancellationException) throw error
+            }
         }
     }
 
@@ -431,10 +474,11 @@ class EntitlementRepository(private val context: Context) {
         if (!capability.exists() || capability.getBoolean("proEnabled") != true) {
             throw IllegalArgumentException("No deployed Pro capability manifest exists for $packageId.")
         }
-        val allowedFields = (capability.get("credentialFields") as? List<*>)
-            .orEmpty()
-            .mapNotNull { (it as? Map<*, *>)?.get("field") as? String }
-            .toSet()
+        val storedFields = parseCredentialFields(capability.get("credentialFields"))
+        val allowedFields = mergeCredentialFields(
+            storedFields,
+            SHARED_SPEECH_CAPABILITY_ADDITIONS[packageId].orEmpty()
+        ).mapTo(hashSetOf(), AdminCredentialField::field)
         val cleanValues = values.mapValues { it.value.trim() }
             .filterValues { it.isNotBlank() }
         if (cleanValues.isEmpty()) throw IllegalArgumentException("Enter at least one credential value.")
