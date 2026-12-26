@@ -31,6 +31,11 @@ class HyperscribeProviderKeysTest {
         AiUnlockPackages.INFORMANT_CREDENTIAL_FIELDS.filter { it.field in expectedShared }.forEach {
             assertFalse("${it.field} should be optional", it.required)
         }
+        val yoinkFields = SHARED_SPEECH_CAPABILITY_ADDITIONS["com.rykersoft.yoink"].orEmpty()
+        assertTrue(yoinkFields.map(AdminCredentialField::field).toSet().containsAll(expectedShared))
+        yoinkFields.filter { it.field in expectedShared }.forEach {
+            assertFalse("${it.field} should be optional for yoink", it.required)
+        }
     }
 
     @Test fun `manifest merge adds missing fields without stripping existing custom firestore fields`() {

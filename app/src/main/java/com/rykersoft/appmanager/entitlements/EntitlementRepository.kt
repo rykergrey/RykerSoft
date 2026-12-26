@@ -43,6 +43,17 @@ internal val SHARED_SCRIBEHOUSE_FIELDS: List<AdminCredentialField> = listOf(
     AdminCredentialField("scribehouseApiKey", "ScribeHouse API key", "scribehouse", required = false)
 )
 
+internal val SHARED_SPEECH_CAPABILITY_ADDITIONS: Map<String, List<AdminCredentialField>> = linkedMapOf(
+    "com.rykersoft.superthinking" to SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+    "com.superstorycraft.ing" to listOf(
+        AdminCredentialField("groq", "Groq API key", "groq", required = false)
+    ) + SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+    "com.rykersoft.bettertracking" to SHARED_SCRIBEHOUSE_FIELDS,
+    "com.rykersoft.photocrafting" to SHARED_SCRIBEHOUSE_FIELDS,
+    "com.rykersoft.yoink" to SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+    "com.rykersoft.fieldrecorder" to SHARED_SCRIBEHOUSE_FIELDS
+)
+
 internal fun parseCredentialFields(raw: Any?): List<AdminCredentialField> =
     (raw as? List<*>)
         .orEmpty()
@@ -395,17 +406,7 @@ class EntitlementRepository(private val context: Context) {
     private suspend fun ensureSharedSpeechCapabilityManifests() {
         requireAdmin()
         val db = RykerSoftFirebase.db(context) ?: throw IllegalStateException("Firestore unavailable.")
-        val additions = listOf(
-            "com.rykersoft.superthinking" to SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
-            "com.superstorycraft.ing" to listOf(
-                AdminCredentialField("groq", "Groq API key", "groq", required = false)
-            ) + SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
-            "com.rykersoft.bettertracking" to SHARED_SCRIBEHOUSE_FIELDS,
-            "com.rykersoft.photocrafting" to SHARED_SCRIBEHOUSE_FIELDS,
-            "com.rykersoft.yoink" to SHARED_SCRIBEHOUSE_FIELDS,
-            "com.rykersoft.fieldrecorder" to SHARED_SCRIBEHOUSE_FIELDS
-        )
-        for ((packageId, requiredFields) in additions) {
+        for ((packageId, requiredFields) in SHARED_SPEECH_CAPABILITY_ADDITIONS) {
             val ref = db.collection("appCapabilities").document(packageId)
             val current = ref.get().await()
             if (!current.exists() || current.getBoolean("proEnabled") != true) continue

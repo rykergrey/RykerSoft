@@ -149,18 +149,66 @@ export const signOut = () => fbSignOut(fb().auth);
 /* ---- Pro apps and provider keys. */
 
 export interface CredentialField { field: string; label: string; required: boolean }
+interface StoredCredentialField extends CredentialField { provider: string }
 export interface ProApp { packageId: string; name: string; fields: CredentialField[]; saved: Set<string> }
+
+const SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS: StoredCredentialField[] = [
+  { field: 'voicehouseConnection', label: 'Story Engine connection code', provider: 'voicehouse', required: false },
+  { field: 'scribehouseUrl', label: 'ScribeHouse URL', provider: 'scribehouse', required: false },
+  { field: 'scribehouseApiKey', label: 'ScribeHouse API key', provider: 'scribehouse', required: false },
+];
+
+const SHARED_SCRIBEHOUSE_FIELDS: StoredCredentialField[] = [
+  { field: 'scribehouseUrl', label: 'ScribeHouse URL', provider: 'scribehouse', required: false },
+  { field: 'scribehouseApiKey', label: 'ScribeHouse API key', provider: 'scribehouse', required: false },
+];
+
+const SHARED_SPEECH_CAPABILITY_ADDITIONS: Record<string, StoredCredentialField[]> = {
+  'com.rykersoft.superthinking': SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+  'com.superstorycraft.ing': [
+    { field: 'groq', label: 'Groq API key', provider: 'groq', required: false },
+    ...SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+  ],
+  'com.rykersoft.bettertracking': SHARED_SCRIBEHOUSE_FIELDS,
+  'com.rykersoft.photocrafting': SHARED_SCRIBEHOUSE_FIELDS,
+  'com.rykersoft.yoink': SHARED_VOICEHOUSE_AND_SCRIBEHOUSE_FIELDS,
+  'com.rykersoft.fieldrecorder': SHARED_SCRIBEHOUSE_FIELDS,
+};
+
+function parseStoredCredentialFields(raw: unknown): StoredCredentialField[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((item) => {
+    const e = item as Record<string, unknown>;
+    const field = typeof e?.field === 'string' ? e.field.trim() : '';
+    if (!field) return [];
+    const label = typeof e.label === 'string' && e.label.trim() ? e.label : field;
+    const provider = typeof e.provider === 'string' && e.provider.trim() ? e.provider : field;
+    return [{ field, label, provider, required: e.required !== false }];
+  });
+}
+
+function mergeStoredCredentialFields(existing: StoredCredentialField[], declared: StoredCredentialField[]): StoredCredentialField[] {
+  const seen = new Set(existing.map((f) => f.field));
+  return [...existing, ...declared.filter((f) => !seen.has(f.field))];
+}
 
 /** Published Pro capabilities, for anyone signed in. */
 export async function loadProApps(withKeys: boolean): Promise<ProApp[]> {
-  const { db } = fb();
+  const { auth, db } = fb();
+  const isAdmin = withKeys && (await isAdminSession(auth.currentUser));
   const caps = (await getDocs(collection(db, 'appCapabilities'))).docs.filter((d) => d.get('proEnabled') === true);
   const apps = await Promise.all(caps.map(async (d) => {
-    const fields: CredentialField[] = ((d.get('credentialFields') as unknown[]) ?? []).flatMap((raw) => {
-      const e = raw as Record<string, unknown>;
-      if (typeof e?.field !== 'string') return [];
-      return [{ field: e.field, label: (typeof e.label === 'string' && e.label) || e.field, required: e.required !== false }];
-    });
+    let storedFields = parseStoredCredentialFields(d.get('credentialFields'));
+    const requiredShared = SHARED_SPEECH_CAPABILITY_ADDITIONS[d.id];
+    if (isAdmin && requiredShared?.length) {
+      const existingNames = new Set(storedFields.map((f) => f.field));
+      if (requiredShared.some((f) => !existingNames.has(f.field))) {
+        const merged = mergeStoredCredentialFields(storedFields, requiredShared);
+        await setDoc(doc(db, 'appCapabilities', d.id), { credentialFields: merged, updatedAt: serverTimestamp() }, { merge: true });
+        storedFields = merged;
+      }
+    }
+    const fields: CredentialField[] = storedFields.map(({ field, label, required }) => ({ field, label, required }));
     let saved = new Set<string>();
     if (withKeys) {
       const keys = await getDoc(doc(db, 'providerKeys', providerKeyPackage(d.id)));
